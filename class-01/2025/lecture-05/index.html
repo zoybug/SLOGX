@@ -1,224 +1,277 @@
-<!DOCTYPE html>
-
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#F7F6F2" name="theme-color"/>
-<meta content="Fall 2025 Lecture 05: High Accuracy Positioning for ITS. Lecture overview, anonymized student synthesis, teaching examples and practice questions." name="description"/>
-<title>
-   2025 Lecture 05 | High Accuracy Positioning for ITS
-  </title>
-<link href="../../assets/site.css?v=20261010" rel="stylesheet"/>
-<link href="../../assets/lecture-flow.css" rel="stylesheet"/>
-<link href="../../assets/v2.css" rel="stylesheet"/>
-<link href="../../assets/year-archive.css" rel="stylesheet"/>
-<link href="../../assets/lecture-2025-05.css" rel="stylesheet"/>
-<link href="../../assets/2025-theme.css?v=20261010" rel="stylesheet"/>
-<script defer="" src="../../assets/lecture-2025-05.js?v=20261011-content">
-</script>
-<script defer="" src="../../assets/zoybug-facts.js">
-</script>
-<script defer="" src="../../assets/meerkat-companion.js?v=20261119">
-</script>
-<link href="../../assets/briefing-2025.css?v=2025-guest-20261004" rel="stylesheet"/>
-<link href="../../assets/lecture-graphics-2025.css?v=20261004-transparent" rel="stylesheet"/>
-<link href="../../assets/editorial.css?v=20261010" rel="stylesheet"/>
-<script defer="" src="../../assets/editorial.js?v=20261010">
-</script>
-<link as="font" crossorigin="" href="../../assets/fonts/Source-Sans-3-normal-latin.woff2" rel="preload" type="font/woff2"/>
-<link as="font" crossorigin="" href="../../assets/fonts/Source-Serif-4-normal-latin.woff2" rel="preload" type="font/woff2"/>
-<link href="../../assets/content-2025.css?v=20261011" rel="stylesheet"/><script defer="" src="../../assets/atelier-2025.js?v=20261119"></script><script defer="True" src="../../assets/content-2025.js?v=20261012-natural-meerkat"></script><link href="../../assets/atelier-2025.css?v=20261012-profiles" rel="stylesheet"/><link rel="stylesheet" href="../../assets/meerkat-companion.css?v=20261012-natural-meerkat"/><link rel="stylesheet" href="../../assets/fieldnotes-2025.css"/></head>
-<body class="lecture-page archive-lecture content-2025" data-course-year="2025" data-lecture="05">
-<a class="skip" href="#main">
-   Skip to content
-  </a>
-<div class="course-workspace">
-<header class="masthead unified-header">
-<div class="shell briefing-header">
-<a class="archive-brand" href="../" aria-label="SLOGX, Fall 2025 course archive"><img src="../../assets/slogx-switchbox.svg" width="32" height="32" alt=""><strong>SLOGX</strong><span class="brand-divider"></span><span class="brand-caption">Course archive</span></a>
-<div class="top-section-links">
-<a data-section="intro" href="#intro">
-       Overview
-      </a>
-<a data-section="students" href="#students">Student work</a>
-<a data-section="teaching-examples" href="#teaching-examples">Examples</a><a data-section="resources" href="#resources">Sources</a>
-<a data-section="quiz" href="#quiz">
-       Quiz
-      </a>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-accuracy positioning | SLOGX 2025</title>
+<meta name="description" content="Which road is a vehicle on when its satellite fixes fall between two streets? Combine satellite and inertial measurements, then compare how a sequence of noisy positions fits the road network.">
+<link rel="icon" href="../../assets/slogx-switchbox.svg">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="../../assets/game.js"></script>
+<script defer src="../../assets/course.js"></script>
+</head><body data-year="2025">
+<script type="application/json" id="episode-data">{"year":"2025","episodes":[{"title":"Cold front","name":"Digital supply chains","key":"2025/01","path":"../lecture-01/","topic":"digital"},{"title":"The flooded interchange","name":"Transportation and distribution","key":"2025/02","path":"../lecture-02/","topic":"transport"},{"title":"Blackout in aisle nine","name":"Intelligent warehousing","key":"2025/03","path":"../lecture-03/","topic":"warehouse"},{"title":"Under the rotors","name":"Instant delivery by drone","key":"2025/04","path":"../lecture-04/","topic":"drone"},{"title":"The phantom road","name":"High-accuracy positioning","key":"2025/05","path":"../lecture-05/","topic":"position"},{"title":"The silent shuttle","name":"Autonomous driving","key":"2025/06","path":"../lecture-06/","topic":"autonomy"},{"title":"The paper trail","name":"Global trade with Flexport","key":"2025/07","path":"../lecture-07/","topic":"trade"},{"title":"The night sort","name":"SF Express in Shenzhen","key":"2025/visit","path":"../industry-visit/","topic":"visit"}],"home":"../","switchYear":"../../","index":4,"story":{"title":"The phantom road","intro":"I’m stranded between two parallel roads in the fog. The rescue van needs to know which one I’m on.","items":[["map","Flickering map","One satellite reading puts me near the upper road. These buildings can bounce the signal."],["screen","Route history","My last three points were on the lower road. The only ramp up is behind a closed gate."],["radio","Rescue radio","The van can reach just one pickup point before dark. Which road fits my journey?"]],"actions":["Upper road","Lower road"],"correct":1,"miss":"There was no open ramp. One noisy reading cannot explain a jump to the upper road.","end":"Headlights! The route history told the driver which side of the wall I was on.","lesson":"The closest road looked right on the map. We checked the earlier readings to see which road we could actually reach."},"finding":2,"views":[{"label":"Distance","text":"A nearby road is a plausible candidate when you look at one fix."},{"label":"Route history","text":"Earlier fixes can rule out a nearby segment that the van could never have reached."}],"reports":true}</script>
+<main id="play" tabindex="-1" aria-label="Last Dispatch" hidden></main>
+<div id="journal">
+<a href="#play" class="return-game" hidden>◀ &nbsp; Back to game</a>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="../"><img width="34" height="34" src="../../assets/slogx-switchbox.svg" alt="">SLOGX</a>
+<span class="school">Tsinghua SIGS</span><a class="back" href="../#sessions">All sessions</a>
+<nav class="years" aria-label="Course year"><a href="../lecture-05/" aria-current="page">2025</a><a href="../../lecture-05/">2026</a></nav>
+</div></header>
+    <main class="wrap lesson" id="main" tabindex="-1" data-session="05">
+    <div class="intro-head"><p class="eyebrow">Fall 2025 <span class="slash">/</span> Lecture 05 <span class="slash">/</span> <time datetime="2025-10-20">20 October</time></p>
+    <h1 id="lecture-title">High-Accuracy Positioning for ITS</h1></div>
+    <div class="steps"><nav aria-label="Session sections"><a href="#intro">Overview</a><a href="#work">Student work</a><a href="#analysis">Synthesis</a><a href="#quiz">Quiz</a><a href="#reading">Sources</a></nav><button data-all hidden aria-pressed="false">Read all</button></div>
+    <div class="present-head" hidden><strong>2025 / High-accuracy positioning</strong><button data-exit>Exit slides</button></div>
+    <section class="panel" id="intro" aria-label="Overview" tabindex="-1">
+        <div class="byline" id="overview-title">Taught by <a href="https://openfiesta.sigs.tsinghua.edu.cn/cn/pi/3/51">Prof. Kai Zhang</a></div>
+    <div class="tour">
+    <div class="illustration"><img class="scene scene-05" src="../../assets/lecture-05.webp" alt=""><button class="pin" style="left:36%;top:10%" aria-label="Step 1. Receive a signal" hidden>1</button><button class="pin" style="left:52%;top:54%" aria-label="Step 2. Locate the van" hidden>2</button><button class="pin" style="left:29%;top:71%" aria-label="Step 3. Reconstruct the route" hidden>3</button></div>
+    <div class="story"><div aria-live="polite"><div class="beat"><p class="eyebrow">Step 01 / 03</p><h2>Receive a signal</h2><p>A receiver estimates its position from satellite signals. Nearby buildings can reflect them.</p></div><div class="beat"><p class="eyebrow">Step 02 / 03</p><h2>Locate the van</h2><p>One fix places the van between two plausible roads. The driver has been moving throughout the trip.</p></div><div class="beat"><p class="eyebrow">Step 03 / 03</p><h2>Reconstruct the route</h2><p>A dispatcher can check where the van was a moment ago and which turns were possible.</p></div></div>
+    <section class="challenge" data-correct="B">
+    <p class="eyebrow">Your decision</p><h2>A location fix falls between two roads. What would help a dispatcher choose the right one?</h2>
+    <div class="choices" hidden><button data-answer="A" aria-pressed="false"><span>A</span>Round the coordinates</button><button data-answer="B" aria-pressed="false"><span>B</span>Check the previous fixes</button></div>
+    <div role="status"><p class="result" hidden><b></b> Extra decimal places cannot resolve the road. Compare the sequence with possible turns and the distance a vehicle could have travelled.</p></div>
+    <noscript><details><summary>One way to decide</summary>Check the previous fixes. Extra decimal places cannot resolve the road. Compare the sequence with possible turns and the distance a vehicle could have travelled.</details></noscript></section>
+    <div class="story-nav" hidden><button data-prev aria-label="Previous step"><svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></button>
+      <button class="primary" data-forward>Next step <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></button>
+      <a class="primary" href="#work" hidden>Student work <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a>
+    </div></div></div><details class="overview-note"><summary>Session overview</summary><p>Which road is a vehicle on when its satellite fixes fall between two streets? Combine satellite and inertial measurements, then compare how a sequence of noisy positions fits the road network.</p></details><div class="turn"><a class="primary" href="#work">Student work <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section><section class="panel" id="work" aria-label="Student work" tabindex="-1">
+        <div class="insight-deck" data-section="work" role="group" aria-label="Student work · 31 reports">
+      <div class="insight-head"><span>Student work · 31 reports</span><span class="star-count" role="status" hidden></span>
+        <button data-present hidden aria-label="Present slides in full screen" title="Present slides in full screen">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>
+          <span>Present</span>
+        </button>
+      </div>
+      <article class="insight-card" id="work-1" data-kind="work"
+                    aria-labelledby="work-1-title" tabindex="-1">
+          <div class="canvas"><div class="artboard"><img class="scene scene-05" src="../../assets/lecture-05.webp" alt=""><button hidden class="view-pin" style="left:38%;top:10%" data-pick="0"
+              aria-pressed="false" aria-label="A. Satellite">A</button><button hidden class="view-pin" style="left:52%;top:53%" data-pick="1"
+              aria-pressed="false" aria-label="B. Inertial sensor">B</button></div></div>
+          <div class="insight-copy"><p class="eyebrow">Two perspectives</p>
+          <h2 id="work-1-title">The tunnel problem</h2><p class="setup">Students compared what two sensors can tell a driver who loses satellite reception.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>Satellite</button><button data-pick="1" aria-pressed="false"><span>B</span>Inertial sensor</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Explore both perspectives to earn a star.</p><p data-feedback="0"><strong>Satellite.</strong> An external fix gives a position reference when the receiver has a usable signal.</p><p data-feedback="1"><strong>Inertial sensor.</strong> Measured motion carries the estimate through a gap, but small errors accumulate.</p>
+          </div><a class="evidence-link" href="#finding-05-1">Read the source note</a></div>
+        </article><article class="insight-card" id="work-2" data-kind="work"
+                    aria-labelledby="work-2-title" tabindex="-1">
+          <div class="canvas"><div class="artboard"><img class="scene scene-05" src="../../assets/lecture-05.webp" alt=""><button hidden class="view-pin" style="left:37%;top:69%" data-pick="0"
+              aria-pressed="false" aria-label="A. Distance">A</button><button hidden class="view-pin" style="left:73%;top:40%" data-pick="1"
+              aria-pressed="false" aria-label="B. Route history">B</button></div></div>
+          <div class="insight-copy"><p class="eyebrow">Two perspectives</p>
+          <h2 id="work-2-title">Between two streets</h2><p class="setup">Students offered two ways to decide which road best fits a sequence of observations.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>Distance</button><button data-pick="1" aria-pressed="false"><span>B</span>Route history</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Explore both perspectives to earn a star.</p><p data-feedback="0"><strong>Distance.</strong> A nearby road is a plausible candidate when you look at one fix.</p><p data-feedback="1"><strong>Route history.</strong> Earlier fixes can rule out a nearby segment that the van could never have reached.</p>
+          </div><a class="evidence-link" href="#finding-05-2">Read the source note</a></div>
+        </article><article class="insight-card" id="work-3" data-kind="work"
+                    aria-labelledby="work-3-title" tabindex="-1">
+          <div class="canvas"><div class="artboard"><img class="scene scene-02" src="../../assets/lecture-02.webp" alt=""><button hidden class="view-pin" style="left:37%;top:51%" data-pick="0"
+              aria-pressed="false" aria-label="A. Fleet overview">A</button><button hidden class="view-pin" style="left:80%;top:73%" data-pick="1"
+              aria-pressed="false" aria-label="B. Street access">B</button></div></div>
+          <div class="insight-copy"><p class="eyebrow">Two perspectives</p>
+          <h2 id="work-3-title">How precise is enough?</h2><p class="setup">The reports tied the cost of a positioning system to the decision it serves.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>Fleet overview</button><button data-pick="1" aria-pressed="false"><span>B</span>Street access</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Explore both perspectives to earn a star.</p><p data-feedback="0"><strong>Fleet overview.</strong> Seeing which area a vehicle serves can be enough for a broad dispatch decision.</p><p data-feedback="1"><strong>Street access.</strong> Finding the correct side of the road can matter more than the distance to the address.</p>
+          </div><a class="evidence-link" href="#finding-05-4">Read the source note</a></div>
+        </article>
+      <div class="slide-controls" hidden>
+        <button data-back aria-label="Previous insight"><span aria-hidden="true">←</span> Previous</button>
+        <div class="jump" role="group" aria-label="Choose an insight"><button data-jump="0" aria-label="Insight 1. The tunnel problem"
+                      aria-controls="work-1">01</button><button data-jump="1" aria-label="Insight 2. Between two streets"
+                      aria-controls="work-2">02</button><button data-jump="2" aria-label="Insight 3. How precise is enough?"
+                      aria-controls="work-3">03</button></div>
+        <button class="primary" data-advance>Next insight <span aria-hidden="true">→</span></button>
+        <a class="primary" href="#analysis" hidden>Synthesis <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+        <details class="library"><summary>Assignment and full notes</summary><p class="eyebrow">Assignment 05</p><p class="prompt">Write one page on the part of the positioning lecture that interested you most.</p>
+    <h2>What students said</h2>
+    <p class="deck">Students explored how inertial sensors bridge gaps in satellite coverage and how map matching uses a series of fixes to infer a route.</p><p class="source">31 reports, paraphrased</p>
+    <section aria-labelledby="student-synthesis-title" class="lecture-section student-section" id="students">
+<div class="shell section-inner"><div class="reading-label"><h2 id="student-synthesis-title">Detailed notes</h2><details class="context-disclosure assignment-brief"><summary>Assignment and sources</summary><p class="synthesis-introduction">These summaries draw on anonymized submissions. They include recurring ideas and differences between reports.</p><h3 id="assignment-05-title">
+What interested students most about the positioning lecture?
+</h3><p>
+The assignment asked for a one-page report on the part of the lecture that interested each student most. It was an open reflection, with no required list of separate questions.
+</p><details id="assignment-05-detail" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="assignment-05-detail-title">
+Original lecture assignment
+</h4>
 </div>
-<details class="session-menu"><summary>Sessions <span class="session-current">05</span></summary><nav aria-label="2025 sessions" class="lecture-rail">
-<div class="shell">
-<span aria-hidden="true" class="rail-label">
-       Sessions
-      </span>
-<div class="lecture-switcher">
-<a aria-label="Lecture 01: Digital Transformation of Modern Supply Chains" data-lecture="01" href="../lecture-01/" title="Lecture 01: Digital Transformation of Modern Supply Chains">
-<b>
-         01
-        </b>
-<span>
-         Digital supply chains
-        </span>
-</a>
-<a aria-label="Lecture 02: Smart Transportation and Distribution" data-lecture="02" href="../lecture-02/" title="Lecture 02: Smart Transportation and Distribution">
-<b>
-         02
-        </b>
-<span>
-         Smart transportation
-        </span>
-</a>
-<a aria-label="Lecture 03: Intelligent warehousing system" data-lecture="03" href="../lecture-03/" title="Lecture 03: Intelligent warehousing system">
-<b>
-         03
-        </b>
-<span>
-         Intelligent warehousing
-        </span>
-</a>
-<a aria-label="Lecture 04: Introduction to Instant Delivery with Drones" data-lecture="04" href="../lecture-04/" title="Lecture 04: Introduction to Instant Delivery with Drones">
-<b>
-         04
-        </b>
-<span>
-         Urban drone logistics
-        </span>
-</a>
-<a aria-current="page" aria-label="Lecture 05: High Accuracy Positioning for ITS" data-lecture="05" href="./" title="Lecture 05: High Accuracy Positioning for ITS">
-<b>
-         05
-        </b>
-<span>
-         High-precision positioning
-        </span>
-</a>
-<a aria-label="Lecture 06: Smart city transportation and autonomous driving" data-lecture="06" href="../lecture-06/" title="Lecture 06: Smart city transportation and autonomous driving">
-<b>
-         06
-        </b>
-<span>
-         Autonomous driving
-        </span>
-</a>
-<a aria-label="Lecture 07: Smart Supply Chain Transformation – Fueling Global Growth" data-lecture="07" href="../lecture-07/" title="Lecture 07: Smart Supply Chain Transformation – Fueling Global Growth">
-<b>
-         07
-        </b>
-<span>
-         Global trade and growth
-        </span>
-</a>
-<a aria-label="Industry visit: SF Express Shenzhen · 21 November 2025" data-lecture="visit" href="../industry-visit/" title="Industry visit: SF Express Shenzhen · 21 November 2025">
-        Visit
-       </a>
+<div class="dialog-content">
+<p>
+Write a 1-page report on what interested you the most in the lecture.
+</p>
+<p>
+The theme headings organize the submitted work; they are not additional assignment questions.
+</p>
 </div>
-</div>
-</nav></details><nav aria-label="Course year" class="year-nav">
-<a href="../../">
-       2026
-      </a>
-<a aria-current="page" href="../">
-       2025
-      </a>
-</nav>
-</div>
-</header>
-<main class="lecture-main" id="main">
-<section aria-labelledby="lecture-title" class="lecture-section intro-section" id="intro">
-<div class="shell section-inner lecture-header"><div class="reader-intro"><p class="lecture-meta"><span class="edition-label">Lecture 05</span><time datetime="2025-10-20">20 October 2025</time></p><h1 id="lecture-title">
-        High Accuracy Positioning for ITS
-       </h1><div class="lecture-overview">
-<h2 class="visually-hidden">
-        Lecture overview
-       </h2>
-<p>Which road is a vehicle on when its satellite fixes fall between two streets? Combine satellite and inertial measurements, then compare how a sequence of noisy positions fits the road network.</p>
-</div><p class="session-byline">Lecturer · <a href="https://openfiesta.sigs.tsinghua.edu.cn/cn/pi/3/51" rel="noopener noreferrer" target="_blank">Prof. Kai Zhang</a></p></div><figure aria-hidden="true" class="session-illustration"><img alt="" decoding="async" fetchpriority="high" height="480" src="../../assets/2025-lecture-art/lecture-05-720.webp" width="720"/></figure></div>
-</section>
-<section aria-labelledby="student-synthesis-title" class="lecture-section student-section" id="students">
-<div class="shell section-inner"><div class="reading-label"><h2 id="student-synthesis-title">Student work</h2><p class="prompt-caption">Students chose the part of the positioning lecture that most interested them for a one-page reflection.</p><details class="context-disclosure assignment-brief"><summary>Assignment and sources</summary><p class="synthesis-introduction">These summaries draw on anonymized submissions. They include recurring ideas and differences between reports.</p><h3 id="assignment-05-title">
-        What interested students most about the positioning lecture?
-       </h3><p>
-        The assignment asked for a one-page report on the part of the lecture that interested each student most. It was an open reflection, with no required list of separate questions.
-       </p><button class="detail-button" data-detail="assignment-05-detail" type="button">
-        More detail
-       </button></details></div><div class="reading-entries">
-
-
+</details></details></div><div class="reading-entries">
 <section aria-labelledby="assignment-05-title" class="question-synthesis">
-
-
-
 <article aria-labelledby="finding-05-1-title" class="synthesis-theme" id="finding-05-1">
 <details class="analysis-disclosure"><summary><h4 id="finding-05-1-title">
-         Why satellite and inertial measurements are combined
-        </h4></summary><div aria-labelledby="finding-05-1-title" class="analysis-body" id="finding-05-1-analysis" role="region">
+Why satellite and inertial measurements are combined
+</h4></summary><div aria-labelledby="finding-05-1-title" class="analysis-body" id="finding-05-1-analysis" role="region">
 <p>
-         Students were drawn to the complementary weaknesses of satellite positioning and an inertial navigation system (INS): reflected or missing satellite signals, and inertial drift between external updates. Some began with the assumption that GPS alone was sufficient; others focused on how a filter carries uncertainty through prediction and correction.
-        </p>
-<button class="detail-button" data-detail="finding-05-1-detail" type="button">
-         More detail
-        </button>
-</div></details><p class="analysis-preview">Satellite fixes can be interrupted and inertial estimates drift. Students explored how a filter combines the two.</p></article>
+Students were drawn to the complementary weaknesses of satellite positioning and an inertial navigation system (INS): reflected or missing satellite signals, and inertial drift between external updates. Some began with the assumption that GPS alone was sufficient; others focused on how a filter carries uncertainty through prediction and correction.
+</p>
+<details id="finding-05-1-detail" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="finding-05-1-detail-title">
+Why satellite and inertial measurements are combined
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+One reflection describes revising an earlier belief that GPS was already accurate enough for city navigation. Others use the cooperation between sensors to make the mathematics intuitive, or work through covariance equations. These are different ways of understanding the same lecture concept. A filter does not automatically learn every bias or guarantee accuracy during an outage: calibration, the motion model and the assumed error statistics still matter.
+</p>
+</div>
+</details></div></details><p class="analysis-preview">Satellite fixes can be interrupted and inertial estimates drift. Students explored how a filter combines the two.</p></article>
 <article aria-labelledby="finding-05-2-title" class="synthesis-theme" id="finding-05-2">
 <details class="analysis-disclosure"><summary><h4 id="finding-05-2-title">
-         How a sequence of fixes identifies the traveled road
-        </h4></summary><div aria-labelledby="finding-05-2-title" class="analysis-body" id="finding-05-2-analysis" role="region">
+How a sequence of fixes identifies the traveled road
+</h4></summary><div aria-labelledby="finding-05-2-title" class="analysis-body" id="finding-05-2-analysis" role="region">
 <p>
-         Map matching attracted both probabilistic and geometric explanations. Students discussed hidden road candidates, observation likelihoods and plausible transitions in an HMM. Others found the dog-and-owner analogy for Fréchet distance easier to visualize, while recognizing that similar road shapes can remain ambiguous.
-        </p>
-<button class="detail-button" data-detail="finding-05-2-detail" type="button">
-         More detail
-        </button>
-</div></details><p class="analysis-preview">Students compared sequences of fixes and road shapes. Nearby roads with similar geometry could still be hard to tell apart.</p></article>
+Map matching attracted both probabilistic and geometric explanations. Students discussed hidden road candidates, observation likelihoods and plausible transitions in an HMM. Others found the dog-and-owner analogy for Fréchet distance easier to visualize, while recognizing that similar road shapes can remain ambiguous.
+</p>
+<details id="finding-05-2-detail" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="finding-05-2-detail-title">
+How a sequence of fixes identifies the traveled road
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+The reflections distinguish knowing a coordinate from identifying the road being traveled. One connects HMM inference with previous mapping work; another follows up the Fréchet example with independent study of dynamic programming. The standard leash analogy preserves forward traversal order while allowing different speeds. It does not require identical timestamps or reduce to a shortest-path routing problem. The lecture’s online/offline distinction concerns when a result is produced; incremental/global concerns how much of a trace is considered.
+</p>
+</div>
+</details></div></details><p class="analysis-preview">Students compared sequences of fixes and road shapes. Nearby roads with similar geometry could still be hard to tell apart.</p></article>
 <article aria-labelledby="finding-05-3-title" class="synthesis-theme" id="finding-05-3">
 <span id="slide-future">
 </span>
 <details class="analysis-disclosure"><summary><h4 id="finding-05-3-title">
-         Different levels of mathematical confidence
-        </h4></summary><div aria-labelledby="finding-05-3-title" class="analysis-body" id="finding-05-3-analysis" role="region">
+Different levels of mathematical confidence
+</h4></summary><div aria-labelledby="finding-05-3-title" class="analysis-body" id="finding-05-3-analysis" role="region">
 <p>
-         Some reports pursued state-estimation equations, sensor errors and free-space diagrams. Others valued the analogies but found the lecture dense and wanted a clearer understanding of the Kalman filter. Interest in a method therefore did not always mean confidence in applying it.
-        </p>
-<button class="detail-button" data-detail="notes-slide-future" type="button">
-         More detail
-        </button>
-</div></details><p class="analysis-preview">Some students worked through the equations. Others used analogies and wanted a clearer account of the Kalman filter.</p></article>
+Some reports pursued state-estimation equations, sensor errors and free-space diagrams. Others valued the analogies but found the lecture dense and wanted a clearer understanding of the Kalman filter. Interest in a method therefore did not always mean confidence in applying it.
+</p>
+<details id="notes-slide-future" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="notes-slide-future-title">
+<span id="notes-title-slide-future">
+Mathematical understanding and curve matching
+</span>
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+A mathematically detailed reflection works through prediction and covariance updates; a different student explicitly says the Kalman filter was not yet understood in class and plans to return to it later. Another asks how unresolved map-matching challenges can be handled in practice. These differences support introducing an intuitive example before returning to the full equations, rather than presenting the class as uniformly convinced or technically fluent.
+</p>
+<p>
+For continuous Fréchet distance, both traversals move forward while their speeds may differ. A free-space diagram marks curve-point pairs within a chosen distance threshold; a forward path through that space tests whether the threshold permits a complete matching. Similar road geometries can still produce ambiguous matches. The discrete variant in Resources compares finite vertex sequences and should be distinguished from the continuous definition.
+</p>
+</div>
+</details></div></details><p class="analysis-preview">Some students worked through the equations. Others used analogies and wanted a clearer account of the Kalman filter.</p></article>
 <article aria-labelledby="finding-05-4-title" class="synthesis-theme" id="finding-05-4">
 <details class="analysis-disclosure"><summary><h4 id="finding-05-4-title">
-         Choosing a system for the service and its budget
-        </h4></summary><div aria-labelledby="finding-05-4-title" class="analysis-body" id="finding-05-4-analysis" role="region">
+Choosing a system for the service and its budget
+</h4></summary><div aria-labelledby="finding-05-4-title" class="analysis-body" id="finding-05-4-analysis" role="region">
 <p>
-         Students connected positioning with fleet management, road pricing and everyday navigation. They also raised sensor cost, calibration, integration complexity and map quality, and explored RTK, UWB or additional sensors as possible extensions. These were interests and proposals, rather than demonstrated improvements in cost or safety.
-        </p>
-<button class="detail-button" data-detail="finding-05-4-detail" type="button">
-         More detail
-        </button>
-</div></details><p class="analysis-preview">Reports weighed sensor and integration costs against the accuracy a particular service needed.</p></article>
+Students connected positioning with fleet management, road pricing and everyday navigation. They also raised sensor cost, calibration, integration complexity and map quality, and explored RTK, UWB or additional sensors as possible extensions. These were interests and proposals, rather than demonstrated improvements in cost or safety.
+</p>
+<details id="finding-05-4-detail" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="finding-05-4-detail-title">
+Choosing a system for the service and its budget
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+Reports discussing road pricing and fleet services emphasize why a wrong location can affect a decision. Others ask whether a more expensive sensor or tighter integration is justified for the intended application. Loose and tight GNSS/INS coupling describe whether GNSS solutions or lower-level observables enter the estimator; feedback/feed-forward is a separate correction-design choice. A satellite communications link carries information, whereas GNSS observations contribute to estimating location. The two should not be treated as interchangeable evidence of positioning reliability.
+</p>
+</div>
+</details></div></details><p class="analysis-preview">Reports weighed sensor and integration costs against the accuracy a particular service needed.</p></article>
 </section>
 <p class="teaching-interpretation">
-       The reflections suggest that the useful lesson is not a single accuracy claim: readers need to understand how uncertain measurements, a road model and a service requirement fit together. The teaching examples below isolate those relationships.
-      </p>
+The reflections suggest that the useful lesson is not a single accuracy claim: readers need to understand how uncertain measurements, a road model and a service requirement fit together. The teaching examples below isolate those relationships.
+</p>
 </div></div>
-</section>
-<section aria-labelledby="teaching-examples-title" class="lecture-section teaching-examples" id="teaching-examples">
+</section></details><div class="turn"><a href="#intro">Back</a><a class="primary" href="#analysis">Synthesis <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section><section class="panel" id="analysis" aria-label="Synthesis" tabindex="-1">
+        <div class="insight-deck" data-section="analysis" role="group" aria-label="Teaching perspective">
+      <div class="insight-head"><span>Teaching perspective</span><span class="star-count" role="status" hidden></span>
+        <button data-present hidden aria-label="Present slides in full screen" title="Present slides in full screen">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>
+          <span>Present</span>
+        </button>
+      </div>
+      <article class="insight-card" id="analysis-1" data-kind="path"
+                    aria-labelledby="analysis-1-title" tabindex="-1">
+          <div class="canvas"><div class="branches">
+        <div class="origin">A noisy fix</div>
+        <svg aria-hidden="true" viewBox="0 0 300 56" preserveAspectRatio="none">
+          <path data-branch="0" d="M150 0V10 Q150 24 136 24H85Q71 24 71 38V56"/>
+          <path data-branch="1" d="M150 0V10 Q150 24 164 24H215Q229 24 229 38V56"/>
+        </svg><div class="fork"><div class="branch" data-branch="0">
+          <span>Nearby segment</span><b>Check distance</b></div><div class="branch" data-branch="1">
+          <span>Previous position</span><b>Check connections</b></div></div></div></div>
+          <div class="insight-copy"><p class="eyebrow">Trace the connection</p>
+          <h2 id="analysis-1-title">Two clues to the road</h2><p class="setup">We can test the map match by changing one piece of evidence at a time.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>Nearby segment</button><button data-pick="1" aria-pressed="false"><span>B</span>Previous position</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Follow both paths to earn a star.</p><p data-feedback="0"><strong>Nearby segment.</strong> A small gap makes a road plausible from a single observation.</p><p data-feedback="1"><strong>Previous position.</strong> A plausible road must also be reachable from the previous position in the time available.</p>
+          </div></div>
+        </article><article class="insight-card" id="analysis-2" data-kind="trial"
+                    aria-labelledby="analysis-2-title" tabindex="-1">
+          <div class="canvas"><div class="experiment"><h3>metres required</h3><div class="measure" data-branch="0">
+          <div><span>Direct connection</span><b>80</b></div>
+          <div class="track"><span style="--width:50.00%"></span></div></div><div class="measure" data-branch="1">
+          <div><span>Via the next bridge</span><b>160</b></div>
+          <div class="track"><span style="--width:100.00%"></span></div></div></div></div>
+          <div class="insight-copy"><p class="eyebrow">Illustrative example</p>
+          <h2 id="analysis-2-title">Can the van reach it?</h2><p class="setup">The van can travel up to 100 metres in the interval. Two candidate routes lead to the same vicinity.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>Direct connection</button><button data-pick="1" aria-pressed="false"><span>B</span>Via the next bridge</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Try both scenarios to earn a star.</p><p data-feedback="0"><strong>Direct connection.</strong> An 80-metre route fits the movement limit. It remains a candidate.</p><p data-feedback="1"><strong>Via the next bridge.</strong> The bridge route exceeds the limit by 60 metres. A close point on the map can still be unreachable.</p>
+          </div></div>
+        </article><article class="insight-card" id="analysis-3" data-kind="verdict" data-solution="0"
+                    aria-labelledby="analysis-3-title" tabindex="-1">
+          <div class="canvas"><div class="artboard"><img class="scene scene-05" src="../../assets/lecture-05.webp" alt=""></div>
+       <div class="verdict-tag" aria-hidden="true" hidden></div></div>
+          <div class="insight-copy"><p class="eyebrow">Test the conclusion</p>
+          <h2 id="analysis-3-title">Choose a positioning test</h2><p class="setup">A service needs to identify the road used for a charge. What should the trial count?</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>Correct road assignments</button><button data-pick="1" aria-pressed="false"><span>B</span>Digits in each coordinate</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Choose the stronger conclusion to earn a star.</p><p data-feedback="0"><strong>Supported — Correct road assignments.</strong> Compare assigned roads with independently recorded journeys, including parallel roads.</p><p data-feedback="1"><strong>Look again — Digits in each coordinate.</strong> Extra decimal places describe precision in the record. They cannot establish which road the vehicle used.</p>
+          </div></div>
+        </article>
+      <div class="slide-controls" hidden>
+        <button data-back aria-label="Previous insight"><span aria-hidden="true">←</span> Previous</button>
+        <div class="jump" role="group" aria-label="Choose an insight"><button data-jump="0" aria-label="Insight 1. Two clues to the road"
+                      aria-controls="analysis-1">01</button><button data-jump="1" aria-label="Insight 2. Can the van reach it?"
+                      aria-controls="analysis-2">02</button><button data-jump="2" aria-label="Insight 3. Choose a positioning test"
+                      aria-controls="analysis-3">03</button></div>
+        <button class="primary" data-advance>Next insight <span aria-hidden="true">→</span></button>
+        <a class="primary" href="#quiz" hidden>Quiz <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+        <details class="library"><summary>Reasoning and further examples</summary><p class="eyebrow">Teaching perspective</p><h2>How we read the evidence</h2>
+    <p class="deck">We grouped examples by what the user needs to know. A service that only needs the street and one that needs the lane call for different tests of accuracy.</p><aside class="counter"><a href="../../lecture-05/#work">Compare 2026 / Lecture 05 <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a><p>Students distinguished a misplaced fix from an old one. They compared sensor fusion in tunnels and the problem of choosing between two nearby roads.</p></aside><section aria-labelledby="teaching-examples-title" class="lecture-section teaching-examples" id="teaching-examples">
 <div class="shell section-inner">
 <h2 id="teaching-examples-title">
-       Teaching examples
-      </h2>
+Teaching examples
+</h2>
 <article aria-labelledby="slide-responses-title" class="teaching-example" id="slide-responses">
 <h3 id="slide-responses-title">
-        How measurements become usable position information
-       </h3>
+How measurements become usable position information
+</h3>
 <p class="experiment-introduction">
-        This constructed process explorer follows the lecture’s measurement, estimation and map-matching concepts. Each stage adds information or makes an assumption before an application uses the estimate; it is a teaching interpretation, not a measured positioning pipeline.
-       </p>
+This constructed process explorer follows the lecture’s measurement, estimation and map-matching concepts. Each stage adds information or makes an assumption before an application uses the estimate; it is a teaching interpretation, not a measured positioning pipeline.
+</p>
 <p class="experiment-inputs">
-        The six stages identify measurement inputs, error models, prediction, measurement updates, road matching and the final service decision.
-       </p>
+The six stages identify measurement inputs, error models, prediction, measurement updates, road matching and the final service decision.
+</p>
 <p class="model-limitation">
-        The sequence is explanatory; it does not run a complete estimator or establish navigation performance.
-       </p>
+The sequence is explanatory; it does not run a complete estimator or establish navigation performance.
+</p>
 <div class="briefing-visual">
 <div aria-label="Positioning process stages" class="stage-grid" id="stage-grid" role="group">
 </div>
@@ -233,74 +286,83 @@
 </div>
 <div class="detail-key">
 <span class="smallcaps">
-           DECISION + CHECK
-          </span>
+DECISION + CHECK
+</span>
 <b id="stage-connection">
 </b>
 </div>
 </div>
 </div>
-<button class="detail-button" data-detail="notes-slide-responses" type="button">
-        More detail
-       </button>
-</article>
+<details id="notes-slide-responses" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="notes-slide-responses-title">
+<span id="notes-title-slide-responses">
+How measurements become usable position information
+</span>
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+GNSS contributes an external position reference. Accelerometers and gyroscopes measure motion; odometer and vehicle signals can add constraints. A motion model propagates state and uncertainty, and available external observations can correct that prediction. Road geometry and connectivity then help identify the traveled link. Map matching estimates a past or current road; route planning chooses a future journey. Timestamps, units, reference frames, calibration and map quality must agree throughout.
+</p>
+</div>
+</details></article>
 <article aria-labelledby="slide-model-title" class="teaching-example" id="slide-model">
 <h3 id="slide-model-title">
-        How much should a new GNSS fix change a prediction?
-       </h3>
+How much should a new GNSS fix change a prediction?
+</h3>
 <p class="experiment-introduction">
-        A motion model predicts the vehicle’s position before a new satellite fix arrives. Both estimates are uncertain, so this constructed one-dimensional example weights the correction using their assumed error variances. It illustrates the Kalman measurement update discussed in the lecture; it is not a student measurement or a complete navigation filter.
-       </p>
+A motion model predicts the vehicle’s position before a new satellite fix arrives. Both estimates are uncertain, so this constructed one-dimensional example weights the correction using their assumed error variances. It illustrates the Kalman measurement update discussed in the lecture; it is not a student measurement or a complete navigation filter.
+</p>
 <p class="experiment-inputs">
-        Change the GNSS position in metres and the predicted and measurement standard deviations in metres. The prediction stays at 8 m; the result shows its updated position, modeled standard deviation and measurement weight K. The outage control skips this update.
-       </p>
+Change the GNSS position in metres and the predicted and measurement standard deviations in metres. The prediction stays at 8 m; the result shows its updated position, modeled standard deviation and measurement weight K. The outage control skips this update.
+</p>
 <p class="model-limitation">
-        One scalar update; biased errors, time propagation and sensor calibration are not simulated.
-       </p>
+One scalar update; biased errors, time propagation and sensor calibration are not simulated.
+</p>
 <div class="position-lab">
 <div class="fusion-controls">
 <label for="kf-measurement">
-          GNSS measurement
-          <output for="kf-measurement" id="kf-measurement-value">
+GNSS measurement
+<output for="kf-measurement" id="kf-measurement-value">
 </output>
-<input id="kf-measurement" max="20" min="0" step="1" type="range" value="12"/>
+<input id="kf-measurement" max="20" min="0" step="1" type="range" value="12">
 </label>
 <label for="kf-prior-sigma">
-          Predicted standard deviation
-          <output for="kf-prior-sigma" id="kf-prior-value">
+Predicted standard deviation
+<output for="kf-prior-sigma" id="kf-prior-value">
 </output>
-<input id="kf-prior-sigma" max="10" min="1" step="1" type="range" value="2"/>
+<input id="kf-prior-sigma" max="10" min="1" step="1" type="range" value="2">
 </label>
 <label for="kf-measure-sigma">
-          Measurement standard deviation
-          <output for="kf-measure-sigma" id="kf-noise-value">
+Measurement standard deviation
+<output for="kf-measure-sigma" id="kf-noise-value">
 </output>
-<input id="kf-measure-sigma" max="10" min="1" step="1" type="range" value="3"/>
+<input id="kf-measure-sigma" max="10" min="1" step="1" type="range" value="3">
 </label>
 </div>
 <label class="lab-checkbox">
-<input id="kf-outage" type="checkbox"/>
-         GNSS fix unavailable: skip this measurement update
-        </label>
+<input id="kf-outage" type="checkbox">
+GNSS fix unavailable: skip this measurement update
+</label>
 <div aria-live="polite" class="lab-results">
 <div>
 <span>
-           MEASUREMENT WEIGHT · K
-          </span>
+MEASUREMENT WEIGHT · K
+</span>
 <strong id="kf-gain">
 </strong>
 </div>
 <div>
 <span>
-           UPDATED POSITION
-          </span>
+UPDATED POSITION
+</span>
 <strong id="kf-position">
 </strong>
 </div>
 <div>
 <span>
-           MODELED STANDARD DEVIATION
-          </span>
+MODELED STANDARD DEVIATION
+</span>
 <strong id="kf-sigma">
 </strong>
 </div>
@@ -312,46 +374,105 @@
 <p aria-live="polite" id="kf-explanation">
 </p>
 <button class="lab-reset" id="kf-reset" type="button">
-         Reset example
-        </button>
+Reset example
+</button>
 </div>
-<button class="detail-button" data-detail="notes-slide-model" type="button">
-        More detail
-       </button>
-</article>
+<details id="notes-slide-model" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="notes-slide-model-title">
+<span id="notes-title-slide-model">
+How much should a new GNSS fix change a prediction?
+</span>
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+The measurement observes the same one-dimensional position directly, so H = 1. P is the predicted position-error variance and R is the measurement-error variance, both in m²; they are the squares of the two standard-deviation controls. With independent, unbiased errors and valid variances, K = P/(P + R), x⁺ = 8 + K(z − 8), and P⁺ = (1 − K)P. At the defaults, P = 4 m², R = 9 m², K = 4/13 ≈ 0.308, x⁺ ≈ 9.23 m, and σ⁺ ≈ 1.66 m.
+</p>
+<p>
+Larger R reduces the influence of the fix; larger P increases it. If the fix is unavailable, x and P are unchanged by this measurement step. Subsequent predictions may increase uncertainty through process noise. The smaller reported variance is a result under these assumptions, not an independent measurement of actual accuracy or a detector of multipath bias.
+</p>
+<div class="table-scroll">
+<table class="integration-table">
+<caption>
+Integration architectures · compare the information entering the estimator
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Scheme
+</th>
+<th scope="col">
+Information fused
+</th>
+<th scope="col">
+Question to evaluate
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+Loosely coupled
+</th>
+<td>
+GNSS position/velocity solution with inertial navigation information
+</td>
+<td>
+Are valid GNSS solutions available often enough for the task?
+</td>
+</tr>
+<tr>
+<th scope="row">
+Tightly coupled
+</th>
+<td>
+GNSS observables, such as pseudoranges and Doppler, with inertial states in the navigation estimator
+</td>
+<td>
+Does added integration complexity improve performance in the target conditions?
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>
+Loose and tight coupling describe the information entering the estimator. Feedback and feed-forward describe how corrections are applied; these are separate choices. Each still depends on calibration, appropriate uncertainty assumptions and task-specific evaluation.
+</p>
+</div>
+</details></article>
 <article aria-labelledby="slide-evidence-title" class="teaching-example" id="slide-evidence">
 <h3 id="slide-evidence-title">
-        Can three noisy fixes support a plausible road sequence?
-       </h3>
+Can three noisy fixes support a plausible road sequence?
+</h3>
 <p class="experiment-introduction">
-        A position fix near two parallel roads does not identify which road was traveled. This constructed example compares choosing the nearest road for each fix with an HMM that scores the whole sequence and its allowed road changes. It makes the lecture’s emissions-and-transitions idea visible.
-       </p>
+A position fix near two parallel roads does not identify which road was traveled. This constructed example compares choosing the nearest road for each fix with an HMM that scores the whole sequence and its allowed road changes. It makes the lecture’s emissions-and-transitions idea visible.
+</p>
 <p class="experiment-inputs">
-        Compare the two three-fix sequences, vary the assumed measurement standard deviation in metres, and add or remove a mapped connector between each pair of samples. Road A is at y = 0 m and Road B at y = 10 m; samples are at x = 0, 100 and 200 m. Rings mark the candidates selected by Viterbi.
-       </p>
+Compare the two three-fix sequences, vary the assumed measurement standard deviation in metres, and add or remove a mapped connector between each pair of samples. Road A is at y = 0 m and Road B at y = 10 m; samples are at x = 0, 100 and 200 m. Rings mark the candidates selected by Viterbi.
+</p>
 <p class="model-limitation">
-        The selected sequence is best under this small model; no ground-truth route is supplied to test accuracy.
-       </p>
+The selected sequence is best under this small model; no ground-truth route is supplied to test accuracy.
+</p>
 <div class="position-lab">
 <div aria-label="Choose a measurement sequence" class="map-presets" role="group">
 <button aria-pressed="true" data-map-preset="ambiguous" type="button">
-          One ambiguous fix
-         </button>
+One ambiguous fix
+</button>
 <button aria-pressed="false" data-map-preset="shift" type="button">
-          Sustained shift
-         </button>
+Sustained shift
+</button>
 </div>
 <div class="map-controls">
 <label for="map-sigma">
-          Assumed measurement standard deviation
-          <output for="map-sigma" id="map-sigma-value">
+Assumed measurement standard deviation
+<output for="map-sigma" id="map-sigma-value">
 </output>
-<input id="map-sigma" max="8" min="1" step="1" type="range" value="4"/>
+<input id="map-sigma" max="8" min="1" step="1" type="range" value="4">
 </label>
 <label class="lab-checkbox">
-<input id="map-connected" type="checkbox"/>
-          Map includes a connector between each pair of samples
-         </label>
+<input id="map-connected" type="checkbox">
+Map includes a connector between each pair of samples
+</label>
 </div>
 <svg aria-label="Constructed parallel roads and noisy position fixes" id="map-plot" role="img" viewbox="0 0 360 210">
 </svg>
@@ -359,27 +480,27 @@
 <span>
 <i aria-hidden="true" class="map-fix-key">
 </i>
-          Noisy fixes
-         </span>
+Noisy fixes
+</span>
 <span>
-          Road A: y = 0 m
-         </span>
+Road A: y = 0 m
+</span>
 <span>
-          Road B: y = 10 m
-         </span>
+Road B: y = 10 m
+</span>
 </div>
 <div aria-live="polite" class="map-results">
 <p>
 <span>
-           NEAREST ROAD
-          </span>
+NEAREST ROAD
+</span>
 <strong id="map-nearest">
 </strong>
 </p>
 <p>
 <span>
-           HMM / VITERBI SEQUENCE
-          </span>
+HMM / VITERBI SEQUENCE
+</span>
 <strong id="map-sequence">
 </strong>
 </p>
@@ -389,368 +510,148 @@
 <p id="map-reason">
 </p>
 </div>
-<button class="detail-button" data-detail="notes-slide-evidence" type="button">
-        More detail
-       </button>
-</article>
+<details id="notes-slide-evidence" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="notes-slide-evidence-title">
+<span id="notes-title-slide-evidence">
+Can three noisy fixes support a plausible road sequence?
+</span>
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+The presets use y observations [1, 6, 1] m and [1, 9, 9] m. Each sample has two road candidates with equal initial probabilities 0.5. A candidate’s log observation likelihood is −0.5((y − road_y)/σ)²; the Gaussian normalization term is common to all candidates and can be omitted when selecting the best path. Without connectors the transition probabilities are 1 for staying and 0 for changing road. With connectors they are 0.9 and 0.1. Viterbi adds log transition and observation likelihoods, keeps the best predecessor at each step, then backtracks to recover the highest-scoring sequence.
+</p>
+<p>
+At σ = 4 m, [1, 6, 1] gives nearest A → B → A but Viterbi A → A → A. For [1, 9, 9], disconnected roads give B → B → B; allowing connectors gives A → B → B. The geometry is schematic: connectors only permit a change between samples. Heading, speed, travel time, route distance, lane identity and elevation are absent. These transition weights are illustrative choices, not fitted driving probabilities or the full Newson–Krumm method.
+</p>
+<h3>Candidate selection in the lecture</h3><p>The lecture also describes pruning candidate roads using distance and plausible route-distance or speed limits. These checks reduce the search space, but a limit that is too strict can exclude the correct road before a sequence is evaluated. The two-road teaching model above does not implement candidate pruning or speed-based constraints; it demonstrates observation uncertainty and transition consistency only.</p></div>
+</details></article>
 <article aria-labelledby="slide-world-title" class="teaching-example" id="slide-world">
 <h3 id="slide-world-title">
-        Is the estimate accurate and available enough for the task?
-       </h3>
+Is the estimate accurate and available enough for the task?
+</h3>
 <p class="experiment-introduction">
-        Road-link accuracy, physical position error and service availability answer different questions. This teaching interpretation connects the lecture applications with the students’ concerns about reliable data and deployment.
-       </p>
-<button class="detail-button" data-detail="notes-slide-world" type="button">
-        More detail
-       </button>
-</article>
+Road-link accuracy, physical position error and service availability answer different questions. This teaching interpretation connects the lecture applications with the students’ concerns about reliable data and deployment.
+</p>
+<details id="notes-slide-world" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="notes-slide-world-title">
+<span id="notes-title-slide-world">
+Is the estimate accurate and available enough for the task?
+</span>
+</h4>
 </div>
-</section>
-<section aria-labelledby="resources-title" class="lecture-section resources-section" id="resources">
+<div class="dialog-content">
+<p>
+Choose requirements for the actual service: fleet tracking, emergency response, charging or vehicle control. Compare the estimated position with an independent reference trajectory; record wrong-road choices, physical errors, outages, recovery time and computational delay. Check whether reported uncertainty agrees with observed error. Correctly identifying a road does not establish lane-level accuracy. Historical experiments and announcements apply to their stated equipment and conditions. For example, LTA’s 23 October 2023 ERP 2.0 announcement described distance-charging capability while retaining the charging framework and stating there was no immediate plan to introduce distance-based charging.
+</p>
+<p>
+Capability and adopted policy need separate evidence.
+</p>
+</div>
+</details></article>
+</div>
+</section></details><div class="turn"><a href="#work">Back</a><a class="primary" href="#quiz">Quiz <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section><section class="panel" id="quiz" aria-label="Quiz" tabindex="-1">
+        <h2 id="quiz-title">Test your reasoning</h2>
+    <p id="quiz-status" role="status">12 practice questions</p><div class="question" data-key="1"><fieldset><legend>A delivery vehicle enters a tunnel and loses GNSS fixes. Which approach describes what INS can contribute during the outage?</legend><label><input type="radio" name="q0" value="0"><span>Retain the last GNSS coordinate and its uncertainty until reception resumes.</span></label><label><input type="radio" name="q0" value="1"><span>Propagate motion from the prior state and account for growing inertial uncertainty.</span></label><label><input type="radio" name="q0" value="2"><span>Replace the missing GNSS coordinate with the nearest road’s midpoint.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Propagate motion from the prior state and account for growing inertial uncertainty.</b></p><p>INS propagates motion using inertial measurements from a starting state. Sensor and model errors accumulate; keeping an unchanged GNSS fix does not estimate the vehicle’s continuing motion.</p><a href="#slide-responses">Positioning process</a></details></div><div class="question" data-key="0"><fieldset><legend>Beside tall buildings, a receiver obtains the direct satellite signal and delayed reflected copies. Which mechanism best explains a distorted fix?</legend><label><input type="radio" name="q1" value="0"><span>The reflected paths distort the measured signal and its inferred range.</span></label><label><input type="radio" name="q1" value="1"><span>The vehicle’s inertial bias accumulates between external position corrections.</span></label><label><input type="radio" name="q1" value="2"><span>The road network’s geometry projects the coordinate onto a nearby link.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>The reflected paths distort the measured signal and its inferred range.</b></p><p>Multipath concerns a signal reaching the receiver along several paths. Blockage, inertial drift and map-matching errors are different mechanisms, even when they can occur in the same city environment.</p><a href="https://gssc.esa.int/navipedia/index.php/Multipath">ESA multipath reference</a></details></div><div class="question" data-key="2"><fieldset><legend>The scalar example predicts 8 m with σ = 2 m and receives a 12 m fix with σ = 3 m. Which measurement weight K should it use?</legend><label><input type="radio" name="q2" value="0"><span>2/5, using the two standard deviations directly.</span></label><label><input type="radio" name="q2" value="1"><span>9/13, using the measurement variance in the numerator.</span></label><label><input type="radio" name="q2" value="2"><span>4/13, using the predicted variance in the numerator.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>4/13, using the predicted variance in the numerator.</b></p><p>P = 2² = 4 m² and R = 3² = 9 m². K = P/(P + R) = 4/13, giving 8 + (4/13)×4 ≈ 9.23 m. Standard deviations must first be squared.</p><a href="#slide-model">Scalar update equations</a></details></div><div class="question" data-key="0"><fieldset><legend>For the same prediction and fix, P stays at 4 m² while R rises from 9 to 36 m². What change should the scalar update make?</legend><label><input type="radio" name="q3" value="0"><span>Lower K from 4/13 to 4/40 and move less toward the fix.</span></label><label><input type="radio" name="q3" value="1"><span>Raise K from 4/13 to 36/40 and move farther toward the fix.</span></label><label><input type="radio" name="q3" value="2"><span>Keep K at 4/13 because the measured coordinate has not changed.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Lower K from 4/13 to 4/40 and move less toward the fix.</b></p><p>The assumed error variance affects the weight even when the measured coordinate is unchanged. Increasing R lowers P/(P + R), so the prediction changes less.</p><a href="#slide-model">Measurement uncertainty</a></details></div><div class="question" data-key="1"><fieldset><legend>A multipath-biased fix is assigned a very small R. The filter reports a precise-looking result near that fix. Which follow-up best tests whether it is trustworthy?</legend><label><input type="radio" name="q4" value="0"><span>Repeat the same update until the displayed standard deviation stabilizes.</span></label><label><input type="radio" name="q4" value="1"><span>Compare with an independent position reference and inspect the error model.</span></label><label><input type="radio" name="q4" value="2"><span>Compare the result with the nearest road chosen from the same noisy fix.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Compare with an independent position reference and inspect the error model.</b></p><p>A small modeled variance does not reveal an unmodeled bias. Reusing the same observation or a map match derived from it is not an independent accuracy check.</p><a href="#slide-world">Position validation</a></details></div><div class="question" data-key="1"><fieldset><legend>Three fixes snap to A → B → A, but the two roads have no connector in the mapped intervals. What should a sequence matcher add to the decision?</legend><label><input type="radio" name="q5" value="0"><span>A preference for the nearest candidate, applied separately to each fix.</span></label><label><input type="radio" name="q5" value="1"><span>Allowed road transitions and the fit of the complete observed sequence.</span></label><label><input type="radio" name="q5" value="2"><span>A fixed rule retaining the first road regardless of subsequent observations.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Allowed road transitions and the fit of the complete observed sequence.</b></p><p>Nearest snapping ignores whether the implied road changes are possible. The sequence model uses both observations and connectivity; it can choose either consistent road under its assumptions.</p><a href="#slide-evidence">Parallel-road example</a></details></div><div class="question" data-key="2"><fieldset><legend>An HMM is given three measured position fixes and candidate locations on nearby road links. Which quantity is inferred as the hidden state sequence?</legend><label><input type="radio" name="q6" value="0"><span>The receiver’s three recorded coordinates, treated as unknown observations.</span></label><label><input type="radio" name="q6" value="1"><span>The GNSS measurement variances, estimated only from road connectivity.</span></label><label><input type="radio" name="q6" value="2"><span>The road candidates that could have produced the recorded noisy observations.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>The road candidates that could have produced the recorded noisy observations.</b></p><p>The fixes are observed. Road candidates are hidden states; emissions describe observation fit and transitions describe movement between those candidates.</p><a href="https://www.microsoft.com/en-us/research/publication/hidden-markov-map-matching-noise-sparseness/">HMM map-matching research</a></details></div><div class="question" data-key="0"><fieldset><legend>Later fixes make an earlier road choice less plausible. What result does Viterbi seek in the constructed retrospective model?</legend><label><input type="radio" name="q7" value="0"><span>The highest-scoring complete candidate sequence under emissions and transitions.</span></label><label><input type="radio" name="q7" value="1"><span>The candidate with the highest individual emission likelihood at each sample.</span></label><label><input type="radio" name="q7" value="2"><span>The shortest road path connecting the first and final observed coordinates.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>The highest-scoring complete candidate sequence under emissions and transitions.</b></p><p>Viterbi optimizes the joint sequence score, with backpointers to recover it. Independent nearest choices and shortest-path routing optimize different objectives.</p><a href="#slide-evidence">Sequence inference</a></details></div><div class="question" data-key="2"><fieldset><legend>Two traces follow similar curves at different speeds, with one vehicle stopping briefly. Which alignment does standard Fréchet distance permit?</legend><label><input type="radio" name="q8" value="0"><span>Pair positions only at their original matching timestamps throughout the trip.</span></label><label><input type="radio" name="q8" value="1"><span>Reverse one traversal when doing so reduces the largest paired separation.</span></label><label><input type="radio" name="q8" value="2"><span>Vary forward traversal speeds while retaining the order along both curves.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Vary forward traversal speeds while retaining the order along both curves.</b></p><p>Forward reparameterization allows different speeds and pauses, but no backtracking. Standard Fréchet distance compares curve geometry and order, not fixed clock synchronization.</p><a href="https://www.kr.tuwien.ac.at/staff/eiter/et-archive/files/cdtr9464.pdf">Fréchet distance variants</a></details></div><div class="question" data-key="1"><fieldset><legend>A designer changes the estimator from using GNSS position/velocity solutions to using pseudoranges and Doppler with inertial states. Which distinction has changed?</legend><label><input type="radio" name="q9" value="0"><span>Feed-forward versus feedback, determined by how corrections reach the INS.</span></label><label><input type="radio" name="q9" value="1"><span>Loose versus tight coupling, determined by the GNSS information being fused.</span></label><label><input type="radio" name="q9" value="2"><span>Online versus offline matching, determined by when road results are released.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Loose versus tight coupling, determined by the GNSS information being fused.</b></p><p>The change concerns the fusion interface. Correction feedback and map-matching timing are separate design choices, and tighter coupling still requires calibration and evaluation.</p><a href="#slide-model">Integration interfaces</a></details></div><div class="question" data-key="0"><fieldset><legend>LTA’s October 2023 announcement describes ERP 2.0’s GNSS capability and says there is no immediate plan for distance charging. Which statement follows from that source?</legend><label><input type="radio" name="q10" value="0"><span>Distance charging was technically supported, but adoption was a separate policy decision.</span></label><label><input type="radio" name="q10" value="1"><span>Distance charging began when fleet vehicles first received the new onboard units.</span></label><label><input type="radio" name="q10" value="2"><span>The replacement of gantries made position error irrelevant to charging decisions.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Distance charging was technically supported, but adoption was a separate policy decision.</b></p><p>The historical announcement explicitly separates capability from the retained charging framework. It should not be used to infer a later policy without further evidence.</p><a href="https://www.lta.gov.sg/content/ltagov/en/newsroom/2023/10/news-releases/erp-2-0-on-board-unit-installation-starting-in-november-with-fle.html">ERP 2.0 announcement</a></details></div><div class="question" data-key="2"><fieldset><legend>A test reports few wrong-road matches. Before using the estimator for lane-level control, which additional evaluation is most directly needed?</legend><label><input type="radio" name="q11" value="0"><span>Increase the road-link test set while retaining the same link-correctness measure.</span></label><label><input type="radio" name="q11" value="1"><span>Compare the mapped link names with the planned route’s street-name sequence.</span></label><label><input type="radio" name="q11" value="2"><span>Measure physical error, uncertainty, outages and delay against the control requirements.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Measure physical error, uncertainty, outages and delay against the control requirements.</b></p><p>Road-link correctness is useful but does not establish lane-level physical accuracy or timely availability. The additional claim needs a suitable reference and task-specific measures.</p><a href="#slide-world">Task-specific validation</a></details></div>
+    <div class="quiz-actions" hidden><button class="primary" data-check disabled>Check answer</button><button class="primary" data-next hidden>Next question</button><button data-reset>Restart</button></div><div class="turn"><a href="#analysis">Back</a><a class="primary" href="#reading">Sources <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section><section class="panel" id="reading" aria-label="Sources" tabindex="-1">
+        <section aria-labelledby="resources-title" class="lecture-section resources-section" id="resources">
 <div class="shell section-inner">
 <h2 id="resources-title">
-       Resources
-      </h2>
+Resources
+</h2>
 <p>
-       These sources provide further reading on the lecture methods and applications.
-      </p>
+These sources provide further reading on the lecture methods and applications.
+</p>
 <ol class="reference-list">
 <li>
 <a href="https://sreal.ucf.edu/wp-content/uploads/2017/02/Welch2001.pdf" rel="noopener noreferrer" target="_blank">
-         Welch, G., and Bishop, G. (2001). An Introduction to the Kalman Filter. SIGGRAPH Course 8.
-        </a>
+Welch, G., and Bishop, G. (2001). An Introduction to the Kalman Filter. SIGGRAPH Course 8.
+</a>
 <p class="reference-annotation">
-         Author-hosted companion to the syllabus’s older UNC tutorial link.
-        </p>
+Author-hosted companion to the syllabus’s older UNC tutorial link.
+</p>
 </li>
 <li>
 <a href="https://gssc.esa.int/navipedia/index.php/Multipath" rel="noopener noreferrer" target="_blank">
-         ESA Navipedia (n.d.). Multipath.
-        </a>
+ESA Navipedia (n.d.). Multipath.
+</a>
 <p class="reference-annotation">
-         Reference on reflected GNSS signals and their effects.
-        </p>
+Reference on reflected GNSS signals and their effects.
+</p>
 </li>
 <li>
 <a href="https://www.microsoft.com/en-us/research/publication/hidden-markov-map-matching-noise-sparseness/" rel="noopener noreferrer" target="_blank">
-         Newson, P., and Krumm, J. (2009). Hidden Markov Map Matching Through Noise and Sparseness. ACM SIGSPATIAL GIS.
-        </a>
+Newson, P., and Krumm, J. (2009). Hidden Markov Map Matching Through Noise and Sparseness. ACM SIGSPATIAL GIS.
+</a>
 <p class="reference-annotation">
-         Research cited in the lecture; includes data and a reference route for evaluation.
-        </p>
+Research cited in the lecture; includes data and a reference route for evaluation.
+</p>
 </li>
 <li>
 <a href="https://www.kr.tuwien.ac.at/staff/eiter/et-archive/files/cdtr9464.pdf" rel="noopener noreferrer" target="_blank">
-         Eiter, T., and Mannila, H. (1994). Computing Discrete Fréchet Distance. Technical Report CD-TR 94/64, TU Vienna.
-        </a>
+Eiter, T., and Mannila, H. (1994). Computing Discrete Fréchet Distance. Technical Report CD-TR 94/64, TU Vienna.
+</a>
 <p class="reference-annotation">
-         Further reading on the discrete variant, distinct from the lecture’s continuous curve definition.
-        </p>
+Further reading on the discrete variant, distinct from the lecture’s continuous curve definition.
+</p>
 </li>
 <li>
 <a href="https://doi.org/10.3390/rs14235928" rel="noopener noreferrer" target="_blank">
-         Wang, S., et al. (2022). GNSS RTK/UWB/DBA Fusion Positioning Method and Its Performance Evaluation. Remote Sensing, 14(23), 5928.
-        </a>
+Wang, S., et al. (2022). GNSS RTK/UWB/DBA Fusion Positioning Method and Its Performance Evaluation. Remote Sensing, 14(23), 5928.
+</a>
 <p class="reference-annotation">
-         An external study mentioned in a reflection; its equipment and test conditions matter.
-        </p>
+An external study mentioned in a reflection; its equipment and test conditions matter.
+</p>
 </li>
 <li>
 <a href="https://www.lta.gov.sg/content/ltagov/en/newsroom/2023/10/news-releases/erp-2-0-on-board-unit-installation-starting-in-november-with-fle.html" rel="noopener noreferrer" target="_blank">
-         Land Transport Authority (2023, 23 October). ERP 2.0 On-Board Unit Installation Starting in November with Fleet Vehicles.
-        </a>
+Land Transport Authority (2023, 23 October). ERP 2.0 On-Board Unit Installation Starting in November with Fleet Vehicles.
+</a>
 <p class="reference-annotation">
-         Historical announcement distinguishing GNSS capability from charging policy.
-        </p>
+Historical announcement distinguishing GNSS capability from charging policy.
+</p>
 </li>
 <li>
 <a href="https://www.itu.int/hub/2025/03/un-agencies-warn-of-satellite-navigation-jamming-and-spoofing/" rel="noopener noreferrer" target="_blank">
-         ITU (2025, 26 March). UN agencies warn of satellite navigation jamming and spoofing.
-        </a>
+ITU (2025, 26 March). UN agencies warn of satellite navigation jamming and spoofing.
+</a>
 <p class="reference-annotation">
-         Navigation-interference context; distinct from satellite communications performance.
-        </p>
+Navigation-interference context; distinct from satellite communications performance.
+</p>
 </li>
 </ol>
 <p class="source-note">
 <strong>
-        Source note.
-       </strong>
-       The lecture and student reflections date to Fall 2025. Companion links were last recorded as checked in October 2026 and may have changed since. Research findings and company descriptions should be interpreted in the context of their original publication dates and operating conditions.
-      </p>
-
+Source note.
+</strong>
+The lecture and student reflections date to Fall 2025. Companion links were last recorded as checked in October 2026 and may have changed since. Research findings and company descriptions should be interpreted in the context of their original publication dates and operating conditions.
+</p>
 <div class="lecturer-profile">
 <h2>
-        Lecturer profile
-       </h2>
+Lecturer profile
+</h2>
 <p>
-        Kai Zhang is an associate professor at Tsinghua Shenzhen International Graduate School. His official profile lists teaching in multisensor fusion and intelligent transportation, and research in information fusion, statistical signal processing and high-accuracy position and attitude estimation.
-       </p>
+Kai Zhang is an associate professor at Tsinghua Shenzhen International Graduate School. His official profile lists teaching in multisensor fusion and intelligent transportation, and research in information fusion, statistical signal processing and high-accuracy position and attitude estimation.
+</p>
 <p>
 <a href="https://openfiesta.sigs.tsinghua.edu.cn/cn/pi/3/51" rel="noopener noreferrer" target="_blank">
-         Official faculty profile
-        </a>
+Official faculty profile
+</a>
 </p>
 </div><details class="context-disclosure"><summary>Full lecture overview</summary><p>Navigation, fleet tracking, emergency response, bus-arrival information and road pricing depend on knowing where a vehicle is. Kai Zhang’s lecture explains why that position remains uncertain: satellite signals can be blocked or reflected, while inertial estimates accumulate error. It follows three connected tasks: combining global navigation satellite system (GNSS), inertial and vehicle measurements; updating a position estimate and its uncertainty; and associating noisy positions with roads. A hidden Markov model (HMM) and Viterbi inference compare candidate road sequences, while Fréchet methods compare curve geometry. The service determines how accurate, available and timely the information must be.</p></details>
 </div>
-</section>
-<section aria-labelledby="quiz-title" class="lecture-section quiz-section" id="quiz">
-<div class="shell section-inner">
-<h2 id="quiz-title">
-       Quiz
-      </h2>
-<p>
-       Twelve practice questions on sensor errors, uncertainty, road inference and application requirements; they do not affect the course grade.
-      </p>
-<div class="quiz-board">
-<div class="quiz-main">
-<div class="quiz-head">
-<span class="quiz-status" id="quiz-status">
-</span>
-<span aria-hidden="true" class="quiz-track">
-<i id="quiz-progress">
-</i>
-</span>
-</div>
-<div class="quiz-topic" id="quiz-topic">
-</div>
-<div class="question" id="quiz-question">
-</div>
-<div class="choices" id="quiz-choices">
-</div>
-<div aria-live="polite" class="feedback" id="quiz-feedback">
-</div>
-<div class="quiz-controls">
-<button class="next-button" disabled="" id="quiz-next" type="button">
-          Next
-         </button>
-<button class="next-button" hidden="" id="quiz-restart" type="button">
-          Restart
-         </button>
-</div>
-</div>
-</div>
-</div>
-</section>
-<dialog aria-labelledby="assignment-05-detail-title" class="evidence-dialog" id="assignment-05-detail">
-<div class="dialog-heading">
-<h2 id="assignment-05-detail-title">
-       Original lecture assignment
-      </h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       Write a 1-page report on what interested you the most in the lecture.
-      </p>
-<p>
-       The theme headings organize the submitted work; they are not additional assignment questions.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="finding-05-1-detail-title" class="evidence-dialog" id="finding-05-1-detail">
-<div class="dialog-heading">
-<h2 id="finding-05-1-detail-title">
-       Why satellite and inertial measurements are combined
-      </h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       One reflection describes revising an earlier belief that GPS was already accurate enough for city navigation. Others use the cooperation between sensors to make the mathematics intuitive, or work through covariance equations. These are different ways of understanding the same lecture concept. A filter does not automatically learn every bias or guarantee accuracy during an outage: calibration, the motion model and the assumed error statistics still matter.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="finding-05-2-detail-title" class="evidence-dialog" id="finding-05-2-detail">
-<div class="dialog-heading">
-<h2 id="finding-05-2-detail-title">
-       How a sequence of fixes identifies the traveled road
-      </h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       The reflections distinguish knowing a coordinate from identifying the road being traveled. One connects HMM inference with previous mapping work; another follows up the Fréchet example with independent study of dynamic programming. The standard leash analogy preserves forward traversal order while allowing different speeds. It does not require identical timestamps or reduce to a shortest-path routing problem. The lecture’s online/offline distinction concerns when a result is produced; incremental/global concerns how much of a trace is considered.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="finding-05-4-detail-title" class="evidence-dialog" id="finding-05-4-detail">
-<div class="dialog-heading">
-<h2 id="finding-05-4-detail-title">
-       Choosing a system for the service and its budget
-      </h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       Reports discussing road pricing and fleet services emphasize why a wrong location can affect a decision. Others ask whether a more expensive sensor or tighter integration is justified for the intended application. Loose and tight GNSS/INS coupling describe whether GNSS solutions or lower-level observables enter the estimator; feedback/feed-forward is a separate correction-design choice. A satellite communications link carries information, whereas GNSS observations contribute to estimating location. The two should not be treated as interchangeable evidence of positioning reliability.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="notes-slide-future-title" class="evidence-dialog" id="notes-slide-future">
-<div class="dialog-heading">
-<h2 id="notes-slide-future-title">
-<span id="notes-title-slide-future">
-        Mathematical understanding and curve matching
-       </span>
-</h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       A mathematically detailed reflection works through prediction and covariance updates; a different student explicitly says the Kalman filter was not yet understood in class and plans to return to it later. Another asks how unresolved map-matching challenges can be handled in practice. These differences support introducing an intuitive example before returning to the full equations, rather than presenting the class as uniformly convinced or technically fluent.
-      </p>
-<p>
-       For continuous Fréchet distance, both traversals move forward while their speeds may differ. A free-space diagram marks curve-point pairs within a chosen distance threshold; a forward path through that space tests whether the threshold permits a complete matching. Similar road geometries can still produce ambiguous matches. The discrete variant in Resources compares finite vertex sequences and should be distinguished from the continuous definition.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="notes-slide-responses-title" class="evidence-dialog" id="notes-slide-responses">
-<div class="dialog-heading">
-<h2 id="notes-slide-responses-title">
-<span id="notes-title-slide-responses">
-        How measurements become usable position information
-       </span>
-</h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       GNSS contributes an external position reference. Accelerometers and gyroscopes measure motion; odometer and vehicle signals can add constraints. A motion model propagates state and uncertainty, and available external observations can correct that prediction. Road geometry and connectivity then help identify the traveled link. Map matching estimates a past or current road; route planning chooses a future journey. Timestamps, units, reference frames, calibration and map quality must agree throughout.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="notes-slide-model-title" class="evidence-dialog" id="notes-slide-model">
-<div class="dialog-heading">
-<h2 id="notes-slide-model-title">
-<span id="notes-title-slide-model">
-        How much should a new GNSS fix change a prediction?
-       </span>
-</h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       The measurement observes the same one-dimensional position directly, so H = 1. P is the predicted position-error variance and R is the measurement-error variance, both in m²; they are the squares of the two standard-deviation controls. With independent, unbiased errors and valid variances, K = P/(P + R), x⁺ = 8 + K(z − 8), and P⁺ = (1 − K)P. At the defaults, P = 4 m², R = 9 m², K = 4/13 ≈ 0.308, x⁺ ≈ 9.23 m, and σ⁺ ≈ 1.66 m.
-      </p>
-<p>
-       Larger R reduces the influence of the fix; larger P increases it. If the fix is unavailable, x and P are unchanged by this measurement step. Subsequent predictions may increase uncertainty through process noise. The smaller reported variance is a result under these assumptions, not an independent measurement of actual accuracy or a detector of multipath bias.
-      </p>
-<div class="table-scroll">
-<table class="integration-table">
-<caption>
-         Integration architectures · compare the information entering the estimator
-        </caption>
-<thead>
-<tr>
-<th scope="col">
-           Scheme
-          </th>
-<th scope="col">
-           Information fused
-          </th>
-<th scope="col">
-           Question to evaluate
-          </th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">
-           Loosely coupled
-          </th>
-<td>
-           GNSS position/velocity solution with inertial navigation information
-          </td>
-<td>
-           Are valid GNSS solutions available often enough for the task?
-          </td>
-</tr>
-<tr>
-<th scope="row">
-           Tightly coupled
-          </th>
-<td>
-           GNSS observables, such as pseudoranges and Doppler, with inertial states in the navigation estimator
-          </td>
-<td>
-           Does added integration complexity improve performance in the target conditions?
-          </td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>
-       Loose and tight coupling describe the information entering the estimator. Feedback and feed-forward describe how corrections are applied; these are separate choices. Each still depends on calibration, appropriate uncertainty assumptions and task-specific evaluation.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="notes-slide-evidence-title" class="evidence-dialog" id="notes-slide-evidence">
-<div class="dialog-heading">
-<h2 id="notes-slide-evidence-title">
-<span id="notes-title-slide-evidence">
-        Can three noisy fixes support a plausible road sequence?
-       </span>
-</h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       The presets use y observations [1, 6, 1] m and [1, 9, 9] m. Each sample has two road candidates with equal initial probabilities 0.5. A candidate’s log observation likelihood is −0.5((y − road_y)/σ)²; the Gaussian normalization term is common to all candidates and can be omitted when selecting the best path. Without connectors the transition probabilities are 1 for staying and 0 for changing road. With connectors they are 0.9 and 0.1. Viterbi adds log transition and observation likelihoods, keeps the best predecessor at each step, then backtracks to recover the highest-scoring sequence.
-      </p>
-<p>
-       At σ = 4 m, [1, 6, 1] gives nearest A → B → A but Viterbi A → A → A. For [1, 9, 9], disconnected roads give B → B → B; allowing connectors gives A → B → B. The geometry is schematic: connectors only permit a change between samples. Heading, speed, travel time, route distance, lane identity and elevation are absent. These transition weights are illustrative choices, not fitted driving probabilities or the full Newson–Krumm method.
-      </p>
-<h3>Candidate selection in the lecture</h3><p>The lecture also describes pruning candidate roads using distance and plausible route-distance or speed limits. These checks reduce the search space, but a limit that is too strict can exclude the correct road before a sequence is evaluated. The two-road teaching model above does not implement candidate pruning or speed-based constraints; it demonstrates observation uncertainty and transition consistency only.</p></div>
-</dialog>
-<dialog aria-labelledby="notes-slide-world-title" class="evidence-dialog" id="notes-slide-world">
-<div class="dialog-heading">
-<h2 id="notes-slide-world-title">
-<span id="notes-title-slide-world">
-        Is the estimate accurate and available enough for the task?
-       </span>
-</h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       Choose requirements for the actual service: fleet tracking, emergency response, charging or vehicle control. Compare the estimated position with an independent reference trajectory; record wrong-road choices, physical errors, outages, recovery time and computational delay. Check whether reported uncertainty agrees with observed error. Correctly identifying a road does not establish lane-level accuracy. Historical experiments and announcements apply to their stated equipment and conditions. For example, LTA’s 23 October 2023 ERP 2.0 announcement described distance-charging capability while retaining the charging framework and stating there was no immediate plan to introduce distance-based charging.
-      </p>
-<p>
-       Capability and adopted policy need separate evidence.
-      </p>
-</div>
-</dialog>
-</main>
-<footer class="site-footer">
-<div class="shell footer-inner">
-<strong>SLOGX</strong>
-<span>
-      Introduction to Smart Logistics · Fall 2025
-     </span>
-<a href="../">
-      2025 lectures
-     </a>
-</div>
-<div data-companion-slot></div></footer>
-</div>
-</body>
-</html>
+</section><div class="turn"><a href="#quiz">Back</a><a class="primary" href="../lecture-06/">Next session <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section>
+    <nav class="adjacent" aria-label="Other sessions"><a href="../lecture-04/"><small>Previous session</small> Instant delivery by drone</a><a href="../lecture-06/"><small>Next session</small> Autonomous driving</a></nav></main><script defer src="../../assets/2025-05.js"></script><footer class="wrap"><a href="../">Introduction to Smart Logistics</a>
+<span>Fall 2025</span><a href="https://github.com/zoybug">Zoybug ↗</a></footer></div></body></html>

@@ -1,253 +1,309 @@
-<!DOCTYPE html>
-
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#F7F6F2" name="theme-color"/>
-<meta content="Fall 2025 Lecture 06: Smart city transportation and autonomous driving. Lecture overview, anonymized student synthesis, teaching examples and practice questions." name="description"/>
-<title>
-   2025 Lecture 06 | Smart city transportation and autonomous driving
-  </title>
-<link href="../../assets/site.css?v=20261010" rel="stylesheet"/>
-<link href="../../assets/lecture-flow.css" rel="stylesheet"/>
-<link href="../../assets/v2.css" rel="stylesheet"/>
-<link href="../../assets/year-archive.css" rel="stylesheet"/>
-<link href="../../assets/lecture-2025-06.css" rel="stylesheet"/>
-<link href="../../assets/2025-theme.css?v=20261010" rel="stylesheet"/>
-<script defer="" src="../../assets/lecture-2025-06.js?v=20261011-content">
-</script>
-<script defer="" src="../../assets/zoybug-facts.js">
-</script>
-<script defer="" src="../../assets/meerkat-companion.js?v=20261119">
-</script>
-<link href="../../assets/briefing-2025.css?v=2025-guest-20261004" rel="stylesheet"/>
-<link href="../../assets/lecture-graphics-2025.css?v=20261004-transparent" rel="stylesheet"/>
-<link href="../../assets/editorial.css?v=20261010" rel="stylesheet"/>
-<script defer="" src="../../assets/editorial.js?v=20261010">
-</script>
-<link as="font" crossorigin="" href="../../assets/fonts/Source-Sans-3-normal-latin.woff2" rel="preload" type="font/woff2"/>
-<link as="font" crossorigin="" href="../../assets/fonts/Source-Serif-4-normal-latin.woff2" rel="preload" type="font/woff2"/>
-<link href="../../assets/content-2025.css?v=20261011" rel="stylesheet"/><script defer="" src="../../assets/atelier-2025.js?v=20261119"></script><script defer="True" src="../../assets/content-2025.js?v=20261012-natural-meerkat"></script><link href="../../assets/atelier-2025.css?v=20261012-profiles" rel="stylesheet"/><link rel="stylesheet" href="../../assets/meerkat-companion.css?v=20261012-natural-meerkat"/><link rel="stylesheet" href="../../assets/fieldnotes-2025.css"/></head>
-<body class="lecture-page archive-lecture content-2025" data-course-year="2025" data-lecture="06">
-<a class="skip" href="#main">
-   Skip to content
-  </a>
-<div class="course-workspace">
-<header class="masthead unified-header">
-<div class="shell briefing-header">
-<a class="archive-brand" href="../" aria-label="SLOGX, Fall 2025 course archive"><img src="../../assets/slogx-switchbox.svg" width="32" height="32" alt=""><strong>SLOGX</strong><span class="brand-divider"></span><span class="brand-caption">Course archive</span></a>
-<div class="top-section-links">
-<a data-section="intro" href="#intro">
-       Overview
-      </a>
-<a data-section="students" href="#students">Student work</a>
-<a data-section="teaching-examples" href="#teaching-examples">Examples</a><a data-section="resources" href="#resources">Sources</a>
-<a data-section="quiz" href="#quiz">
-       Quiz
-      </a>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous driving | SLOGX 2025</title>
+<meta name="description" content="Follow the decisions between sensing a pedestrian and controlling a vehicle. The lecture compares those demands across robotaxis, buses and freight. The traffic and shuttle calculators are teaching exercises.">
+<link rel="icon" href="../../assets/slogx-switchbox.svg">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="../../assets/game.js"></script>
+<script defer src="../../assets/course.js"></script>
+</head><body data-year="2025">
+<script type="application/json" id="episode-data">{"year":"2025","episodes":[{"title":"Cold front","name":"Digital supply chains","key":"2025/01","path":"../lecture-01/","topic":"digital"},{"title":"The flooded interchange","name":"Transportation and distribution","key":"2025/02","path":"../lecture-02/","topic":"transport"},{"title":"Blackout in aisle nine","name":"Intelligent warehousing","key":"2025/03","path":"../lecture-03/","topic":"warehouse"},{"title":"Under the rotors","name":"Instant delivery by drone","key":"2025/04","path":"../lecture-04/","topic":"drone"},{"title":"The phantom road","name":"High-accuracy positioning","key":"2025/05","path":"../lecture-05/","topic":"position"},{"title":"The silent shuttle","name":"Autonomous driving","key":"2025/06","path":"../lecture-06/","topic":"autonomy"},{"title":"The paper trail","name":"Global trade with Flexport","key":"2025/07","path":"../lecture-07/","topic":"trade"},{"title":"The night sort","name":"SF Express in Shenzhen","key":"2025/visit","path":"../industry-visit/","topic":"visit"}],"home":"../","switchYear":"../../","index":5,"story":{"title":"The silent shuttle","intro":"I’m stuck at the last stop. A driverless shuttle has stopped across the street, and the storm is getting closer.","items":[["car","Shuttle display","The shuttle is offline. A vehicle can run itself on an ordinary trip and still need help with an exception."],["screen","Service board","The app offers a replacement ride, but my phone has no signal. There’s a staffed help point at the station."],["radio","Help point","Which way can I still ask for a ride?"]],"actions":["Call the staffed desk","Keep refreshing the app"],"correct":0,"miss":"There’s still no connection. The help point has its own line.","end":"The dispatcher sends a replacement. A service needs a way to help people who cannot use its app.","lesson":"We tried the service with a dead phone. That’s when we found out why a staffed desk matters."},"finding":3,"views":[{"label":"Before travel","text":"A passenger without a smartphone needs another way to request a trip."},{"label":"At the vehicle","text":"Accessible boarding and human help still matter when a vehicle drives itself."}],"reports":true}</script>
+<main id="play" tabindex="-1" aria-label="Last Dispatch" hidden></main>
+<div id="journal">
+<a href="#play" class="return-game" hidden>◀ &nbsp; Back to game</a>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="../"><img width="34" height="34" src="../../assets/slogx-switchbox.svg" alt="">SLOGX</a>
+<span class="school">Tsinghua SIGS</span><a class="back" href="../#sessions">All sessions</a>
+<nav class="years" aria-label="Course year"><a href="../lecture-06/" aria-current="page">2025</a><a href="../../">2026</a></nav>
+</div></header>
+    <main class="wrap lesson" id="main" tabindex="-1" data-session="06">
+    <div class="intro-head"><p class="eyebrow">Fall 2025 <span class="slash">/</span> Lecture 06 <span class="slash">/</span> <time datetime="2025-10-27">27 October</time></p>
+    <h1 id="lecture-title">Smart City Transportation and Autonomous Driving</h1></div>
+    <div class="steps"><nav aria-label="Session sections"><a href="#intro">Overview</a><a href="#work">Student work</a><a href="#analysis">Synthesis</a><a href="#quiz">Quiz</a><a href="#reading">Sources</a></nav><button data-all hidden aria-pressed="false">Read all</button></div>
+    <div class="present-head" hidden><strong>2025 / Autonomous driving</strong><button data-exit>Exit slides</button></div>
+    <section class="panel" id="intro" aria-label="Overview" tabindex="-1">
+        <div class="byline" id="overview-title">Taught by <a href="https://www.sigs.tsinghua.edu.cn/cbk_en/main.htm">Prof. Bokui Chen</a></div>
+    <div class="tour">
+    <div class="illustration"><img class="scene scene-06" src="../../assets/lecture-06.webp" alt=""><button class="pin" style="left:29%;top:62%" aria-label="Step 1. Start a loop" hidden>1</button><button class="pin" style="left:66%;top:37%" aria-label="Step 2. Include each stop" hidden>2</button><button class="pin" style="left:43%;top:21%" aria-label="Step 3. Space the vehicles" hidden>3</button></div>
+    <div class="story"><div aria-live="polite"><div class="beat"><p class="eyebrow">Step 01 / 03</p><h2>Start a loop</h2><p>A campus shuttle follows a circular route. Each vehicle takes 30 minutes to complete it.</p></div><div class="beat"><p class="eyebrow">Step 02 / 03</p><h2>Include each stop</h2><p>The loop time already includes crossings, pickups and drop-offs. Every vehicle follows the same timetable.</p></div><div class="beat"><p class="eyebrow">Step 03 / 03</p><h2>Space the vehicles</h2><p>Three shuttles are evenly spaced around the loop. A passenger arrives at a stop.</p></div></div>
+    <section class="challenge" data-correct="A">
+    <p class="eyebrow">Your decision</p><h2>A campus shuttle completes a loop in 30 minutes. With three evenly spaced vehicles, how often does one arrive?</h2>
+    <div class="choices" hidden><button data-answer="A" aria-pressed="false"><span>A</span>Every 10 minutes</button><button data-answer="B" aria-pressed="false"><span>B</span>Every 30 minutes</button></div>
+    <div role="status"><p class="result" hidden><b></b> Divide the loop time by the number of evenly spaced vehicles. A longer stop or an unavailable shuttle changes that interval.</p></div>
+    <noscript><details><summary>One way to decide</summary>Every 10 minutes. Divide the loop time by the number of evenly spaced vehicles. A longer stop or an unavailable shuttle changes that interval.</details></noscript></section>
+    <div class="story-nav" hidden><button data-prev aria-label="Previous step"><svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></button>
+      <button class="primary" data-forward>Next step <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></button>
+      <a class="primary" href="#work" hidden>Student work <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a>
+    </div></div></div><details class="overview-note"><summary>Session overview</summary><p>Follow the decisions between sensing a pedestrian and controlling a vehicle. The lecture compares those demands across robotaxis, buses and freight. The traffic and shuttle calculators are teaching exercises.</p></details><div class="turn"><a class="primary" href="#work">Student work <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section><section class="panel" id="work" aria-label="Student work" tabindex="-1">
+        <div class="insight-deck" data-section="work" role="group" aria-label="Student work · 31 reports">
+      <div class="insight-head"><span>Student work · 31 reports</span><span class="star-count" role="status" hidden></span>
+        <button data-present hidden aria-label="Present slides in full screen" title="Present slides in full screen">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>
+          <span>Present</span>
+        </button>
+      </div>
+      <article class="insight-card" id="work-1" data-kind="work"
+                    aria-labelledby="work-1-title" tabindex="-1">
+          <div class="canvas"><div class="artboard"><img class="scene scene-06" src="../../assets/lecture-06.webp" alt=""><button hidden class="view-pin" style="left:28%;top:61%" data-pick="0"
+              aria-pressed="false" aria-label="A. The ride">A</button><button hidden class="view-pin" style="left:65%;top:38%" data-pick="1"
+              aria-pressed="false" aria-label="B. The transfer">B</button></div></div>
+          <div class="insight-copy"><p class="eyebrow">Two perspectives</p>
+          <h2 id="work-1-title">Choosing a journey</h2><p class="setup">Travel planning reports looked beyond the time inside the vehicle.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>The ride</button><button data-pick="1" aria-pressed="false"><span>B</span>The transfer</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Explore both perspectives to earn a star.</p><p data-feedback="0"><strong>The ride.</strong> A quick service is attractive when the fare fits the passenger’s budget.</p><p data-feedback="1"><strong>The transfer.</strong> A difficult connection can make an otherwise short trip impractical.</p>
+          </div><a class="evidence-link" href="#finding-06-1">Read the source note</a></div>
+        </article><article class="insight-card" id="work-2" data-kind="work"
+                    aria-labelledby="work-2-title" tabindex="-1">
+          <div class="canvas"><div class="artboard"><img class="scene scene-06" src="../../assets/lecture-06.webp" alt=""><button hidden class="view-pin" style="left:30%;top:63%" data-pick="0"
+              aria-pressed="false" aria-label="A. The shuttle">A</button><button hidden class="view-pin" style="left:39%;top:19%" data-pick="1"
+              aria-pressed="false" aria-label="B. The passenger">B</button></div></div>
+          <div class="insight-copy"><p class="eyebrow">Two perspectives</p>
+          <h2 id="work-2-title">A shuttle needs a timetable</h2><p class="setup">Students proposed a campus connection to the metro. Making it useful involves two schedules.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>The shuttle</button><button data-pick="1" aria-pressed="false"><span>B</span>The passenger</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Explore both perspectives to earn a star.</p><p data-feedback="0"><strong>The shuttle.</strong> The number of vehicles and the time for a complete loop determine how often a bus can arrive.</p><p data-feedback="1"><strong>The passenger.</strong> A short ride is less useful if the next departure misses a connection.</p>
+          </div><a class="evidence-link" href="#finding-06-2">Read the source note</a></div>
+        </article><article class="insight-card" id="work-3" data-kind="work"
+                    aria-labelledby="work-3-title" tabindex="-1">
+          <div class="canvas"><div class="artboard"><img class="scene scene-06" src="../../assets/lecture-06.webp" alt=""><button hidden class="view-pin" style="left:40%;top:19%" data-pick="0"
+              aria-pressed="false" aria-label="A. Before travel">A</button><button hidden class="view-pin" style="left:28%;top:61%" data-pick="1"
+              aria-pressed="false" aria-label="B. At the vehicle">B</button></div></div>
+          <div class="insight-copy"><p class="eyebrow">Two perspectives</p>
+          <h2 id="work-3-title">Who can use the service?</h2><p class="setup">The accounts raised questions about access from booking through boarding.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>Before travel</button><button data-pick="1" aria-pressed="false"><span>B</span>At the vehicle</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Explore both perspectives to earn a star.</p><p data-feedback="0"><strong>Before travel.</strong> A passenger without a smartphone needs another way to request a trip.</p><p data-feedback="1"><strong>At the vehicle.</strong> Accessible boarding and human help still matter when a vehicle drives itself.</p>
+          </div><a class="evidence-link" href="#finding-06-4">Read the source note</a></div>
+        </article>
+      <div class="slide-controls" hidden>
+        <button data-back aria-label="Previous insight"><span aria-hidden="true">←</span> Previous</button>
+        <div class="jump" role="group" aria-label="Choose an insight"><button data-jump="0" aria-label="Insight 1. Choosing a journey"
+                      aria-controls="work-1">01</button><button data-jump="1" aria-label="Insight 2. A shuttle needs a timetable"
+                      aria-controls="work-2">02</button><button data-jump="2" aria-label="Insight 3. Who can use the service?"
+                      aria-controls="work-3">03</button></div>
+        <button class="primary" data-advance>Next insight <span aria-hidden="true">→</span></button>
+        <a class="primary" href="#analysis" hidden>Synthesis <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+        <details class="library"><summary>Assignment and full notes</summary><p class="eyebrow">Assignment 06</p><p class="prompt">Introduce a smart transportation application in two pages. Use a current service, a proposed service or an analysis of autonomous driving.</p>
+    <h2>What students said</h2>
+    <p class="deck">Reports ranged from trip-planning services to freight platoons and shuttle proposals. Students asked who could use a service and who would take over when it failed.</p><p class="source">31 reports, paraphrased</p>
+    <section aria-labelledby="student-synthesis-title" class="lecture-section student-section" id="students">
+<div class="shell section-inner"><div class="reading-label"><h2 id="student-synthesis-title">Detailed notes</h2><details class="context-disclosure assignment-brief"><summary>Assignment and sources</summary><p class="synthesis-introduction">These summaries draw on anonymized submissions. They include recurring ideas and differences between reports.</p><h3 id="assignment-06-title">
+Which smart transportation application did students introduce?
+</h3><p>
+Students were asked to write a two-page report introducing a smart transportation application. The reports range from existing-service studies to new service proposals and broader analyses of autonomous driving.
+</p><details id="assignment-06-detail" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="assignment-06-detail-title">
+Original lecture assignment
+</h4>
 </div>
-<details class="session-menu"><summary>Sessions <span class="session-current">06</span></summary><nav aria-label="2025 sessions" class="lecture-rail">
-<div class="shell">
-<span aria-hidden="true" class="rail-label">
-       Sessions
-      </span>
-<div class="lecture-switcher">
-<a aria-label="Lecture 01: Digital Transformation of Modern Supply Chains" data-lecture="01" href="../lecture-01/" title="Lecture 01: Digital Transformation of Modern Supply Chains">
-<b>
-         01
-        </b>
-<span>
-         Digital supply chains
-        </span>
-</a>
-<a aria-label="Lecture 02: Smart Transportation and Distribution" data-lecture="02" href="../lecture-02/" title="Lecture 02: Smart Transportation and Distribution">
-<b>
-         02
-        </b>
-<span>
-         Smart transportation
-        </span>
-</a>
-<a aria-label="Lecture 03: Intelligent warehousing system" data-lecture="03" href="../lecture-03/" title="Lecture 03: Intelligent warehousing system">
-<b>
-         03
-        </b>
-<span>
-         Intelligent warehousing
-        </span>
-</a>
-<a aria-label="Lecture 04: Introduction to Instant Delivery with Drones" data-lecture="04" href="../lecture-04/" title="Lecture 04: Introduction to Instant Delivery with Drones">
-<b>
-         04
-        </b>
-<span>
-         Urban drone logistics
-        </span>
-</a>
-<a aria-label="Lecture 05: High Accuracy Positioning for ITS" data-lecture="05" href="../lecture-05/" title="Lecture 05: High Accuracy Positioning for ITS">
-<b>
-         05
-        </b>
-<span>
-         High-precision positioning
-        </span>
-</a>
-<a aria-current="page" aria-label="Lecture 06: Smart city transportation and autonomous driving" data-lecture="06" href="./" title="Lecture 06: Smart city transportation and autonomous driving">
-<b>
-         06
-        </b>
-<span>
-         Autonomous driving
-        </span>
-</a>
-<a aria-label="Lecture 07: Smart Supply Chain Transformation – Fueling Global Growth" data-lecture="07" href="../lecture-07/" title="Lecture 07: Smart Supply Chain Transformation – Fueling Global Growth">
-<b>
-         07
-        </b>
-<span>
-         Global trade and growth
-        </span>
-</a>
-<a aria-label="Industry visit: SF Express Shenzhen · 21 November 2025" data-lecture="visit" href="../industry-visit/" title="Industry visit: SF Express Shenzhen · 21 November 2025">
-        Visit
-       </a>
+<div class="dialog-content">
+<p>
+Write a 2-page report to introduce a smart transportation application.
+</p>
+<p>
+The theme headings organize the submitted work; they are not additional assignment questions.
+</p>
 </div>
-</div>
-</nav></details><nav aria-label="Course year" class="year-nav">
-<a href="../../">
-       2026
-      </a>
-<a aria-current="page" href="../">
-       2025
-      </a>
-</nav>
-</div>
-</header>
-<main class="lecture-main" id="main">
-<section aria-labelledby="lecture-title" class="lecture-section intro-section" id="intro">
-<div class="shell section-inner lecture-header"><div class="reader-intro"><p class="lecture-meta"><span class="edition-label">Lecture 06</span><time datetime="2025-10-27">27 October 2025</time></p><h1 id="lecture-title">
-        Smart city transportation and autonomous driving
-       </h1><div class="lecture-overview">
-<h2 class="visually-hidden">
-        Lecture overview
-       </h2>
-<p>Follow the decisions between sensing a pedestrian and controlling a vehicle. The lecture compares those demands across robotaxis, buses and freight. The traffic and shuttle calculators are teaching exercises.</p>
-</div><p class="session-byline">Lecturer · <a href="https://www.sigs.tsinghua.edu.cn/cbk_en/main.htm" rel="noopener noreferrer" target="_blank">Prof. Bokui Chen</a></p></div><figure aria-hidden="true" class="session-illustration"><img alt="" decoding="async" fetchpriority="high" height="480" src="../../assets/2025-lecture-art/lecture-06-720.webp" width="720"/></figure></div>
-</section>
-<section aria-labelledby="student-synthesis-title" class="lecture-section student-section" id="students">
-<div class="shell section-inner"><div class="reading-label"><h2 id="student-synthesis-title">Student work</h2><p class="prompt-caption">The two-page reports covered existing transport services and student proposals for new ones.</p><details class="context-disclosure assignment-brief"><summary>Assignment and sources</summary><p class="synthesis-introduction">These summaries draw on anonymized submissions. They include recurring ideas and differences between reports.</p><h3 id="assignment-06-title">
-        Which smart transportation application did students introduce?
-       </h3><p>
-        Students were asked to write a two-page report introducing a smart transportation application. The reports range from existing-service studies to new service proposals and broader analyses of autonomous driving.
-       </p><button class="detail-button" data-detail="assignment-06-detail" type="button">
-        More detail
-       </button></details></div><div class="reading-entries">
-
-
+</details></details></div><div class="reading-entries">
 <section aria-labelledby="assignment-06-title" class="question-synthesis">
-
-
-
 <article aria-labelledby="finding-06-1-title" class="synthesis-theme" id="finding-06-1">
 <span id="slide-evidence">
 </span>
 <details class="analysis-disclosure"><summary><h4 id="finding-06-1-title">
-         Connecting a traveler with a workable service
-        </h4></summary><div aria-labelledby="finding-06-1-title" class="analysis-body" id="finding-06-1-analysis" role="region">
+Connecting a traveler with a workable service
+</h4></summary><div aria-labelledby="finding-06-1-title" class="analysis-body" id="finding-06-1-analysis" role="region">
 <p>
-         One report studies Yahoo! Transit through journey time, fares and transfers. Other students propose platforms such as CAMP and SmartFleet that combine rides, buses, delivery, dispatch or charging. These proposals emphasize coordination between the vehicle, local infrastructure and a fleet platform; they do not establish deployment or measured savings.
-        </p>
-<button class="detail-button" data-detail="notes-slide-evidence" type="button">
-         More detail
-        </button>
-</div></details><p class="analysis-preview">Students explored how travelers could connect rides, buses and charging stops in a single journey.</p></article>
+One report studies Yahoo! Transit through journey time, fares and transfers. Other students propose platforms such as CAMP and SmartFleet that combine rides, buses, delivery, dispatch or charging. These proposals emphasize coordination between the vehicle, local infrastructure and a fleet platform; they do not establish deployment or measured savings.
+</p>
+<details id="notes-slide-evidence" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="notes-slide-evidence-title">
+<span id="notes-title-slide-evidence">
+Connected transport proposals and their evidence
+</span>
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+The Yahoo! Transit report provides a concrete traveler decision: compare routes that differ in time, cost and transfers. The official service verifies route searches, timetables and operating information, but not the report’s claims about an internal AI algorithm, language coverage, popularity or congestion reduction. CAMP and SmartFleet are student concepts. One report develops Apollo Connect and Traffic Pulse as complementary proposals. Their vehicle/edge/cloud and shared-observation ideas would require rules for data freshness, access, privacy and failure handling.
+</p>
+<p>
+Vehicle-to-vehicle, infrastructure, pedestrian and network links carry different information. Their messages need timely, authentic and interoperable handling. A bus-priority request is one input to signal control, with pedestrian and other traffic constraints still relevant. The USDOT pilot briefing in Resources reports evaluations specific to its sites and conditions.
+</p>
+</div>
+</details></div></details><p class="analysis-preview">Students explored how travelers could connect rides, buses and charging stops in a single journey.</p></article>
 <article aria-labelledby="finding-06-2-title" class="synthesis-theme" id="finding-06-2">
 <details class="analysis-disclosure"><summary><h4 id="finding-06-2-title">
-         Freight and shuttle ideas need an operating plan
-        </h4></summary><div aria-labelledby="finding-06-2-title" class="analysis-body" id="finding-06-2-analysis" role="region">
+Freight and shuttle ideas need an operating plan
+</h4></summary><div aria-labelledby="finding-06-2-title" class="analysis-body" id="finding-06-2-analysis" role="region">
 <p>
-         Application reports propose freight platoons, a campus–metro shuttle and parcel consolidation through a temporary microhub. Students discuss spacing, schedules, charging, maintenance and coordination across organizations. Their service targets make useful questions for a pilot, but are not observed performance results.
-        </p>
-<button class="detail-button" data-detail="finding-06-2-detail" type="button">
-         More detail
-        </button>
-</div></details><p class="analysis-preview">Freight and shuttle proposals depended on vehicle spacing, timetables, charging and coordination between operators.</p></article>
+Application reports propose freight platoons, a campus–metro shuttle and parcel consolidation through a temporary microhub. Students discuss spacing, schedules, charging, maintenance and coordination across organizations. Their service targets make useful questions for a pilot, but are not observed performance results.
+</p>
+<details id="finding-06-2-detail" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="finding-06-2-detail-title">
+Freight and shuttle ideas need an operating plan
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+The shuttle proposal specifies a route, stops, eight starter vehicles, three-minute peak departures, charging, a staged pilot and reliability targets. A timetable still needs a measured cycle time and enough vehicles actually available at each moment. The freight-platoon report raises coordinated braking, cut-ins, connectivity, maintenance and cross-border rules. The CityFlow microhub concept proposes combining parcels from several carriers for cargo-bike delivery; its percentage savings are scenario claims without a measured baseline. It is a student concept, distinct from the similarly named traffic simulator.
+</p>
+<p>
+Mixed-traffic discussion in another report considers ring/grid models and local versus network routing, but its thresholds were not verified by the supplied deck.
+</p>
+</div>
+</details></div></details><p class="analysis-preview">Freight and shuttle proposals depended on vehicle spacing, timetables, charging and coordination between operators.</p></article>
 <article aria-labelledby="finding-06-3-title" class="synthesis-theme" id="finding-06-3">
 <details class="analysis-disclosure"><summary><h4 id="finding-06-3-title">
-         Autonomous operation requires more than a sensor list
-        </h4></summary><div aria-labelledby="finding-06-3-title" class="analysis-body" id="finding-06-3-analysis" role="region">
+Autonomous operation requires more than a sensor list
+</h4></summary><div aria-labelledby="finding-06-3-title" class="analysis-body" id="finding-06-3-analysis" role="region">
 <p>
-         Reports compare vision-focused and multisensor approaches, then connect perception with prediction, planning and control. They also discuss data collection, model validation and fleet monitoring. Students often favored complementary sensors, while some framed the choice as a trade-off involving cost, power, failure modes and the evidence needed for the application.
-        </p>
-<button class="detail-button" data-detail="finding-06-3-detail" type="button">
-         More detail
-        </button>
-</div></details><p class="analysis-preview">Students traced a chain from sensing to control, comparing sensor cost, power needs and failure modes.</p></article>
+Reports compare vision-focused and multisensor approaches, then connect perception with prediction, planning and control. They also discuss data collection, model validation and fleet monitoring. Students often favored complementary sensors, while some framed the choice as a trade-off involving cost, power, failure modes and the evidence needed for the application.
+</p>
+<details id="finding-06-3-detail" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="finding-06-3-detail-title">
+Autonomous operation requires more than a sensor list
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+Some reports present sensor fusion as a route to stronger robustness; a more qualified comparison considers hardware costs and how failures will be tested. The lecture’s five steps are a simplified functional loop, not a mandatory implementation architecture. Fleet data can support model development, but a collected event does not automatically improve or rewrite a live controller. Data checking, candidate training, validation and controlled release are separate from current vehicle control. SAE levels classify driving features and required roles; they are not safety certificates, an inevitable sequence of upgrades or proof that a vehicle without a visible driver is L4.
+</p>
+</div>
+</details></div></details><p class="analysis-preview">Students traced a chain from sensing to control, comparing sensor cost, power needs and failure modes.</p></article>
 <article aria-labelledby="finding-06-4-title" class="synthesis-theme" id="finding-06-4">
 <details class="analysis-disclosure"><summary><h4 id="finding-06-4-title">
-         Who can use the service, and who answers when it fails?
-        </h4></summary><div aria-labelledby="finding-06-4-title" class="analysis-body" id="finding-06-4-analysis" role="region">
+Who can use the service, and who answers when it fails?
+</h4></summary><div aria-labelledby="finding-06-4-title" class="analysis-body" id="finding-06-4-analysis" role="region">
 <p>
-         Students raise affordability, smartphone access, accessible boarding, privacy and human support. One recalls abrupt braking on a shuttle; patrol reports question false alarms, bias and the authority to intervene. Some welcome passenger explanations, including language-model interfaces, while also discussing trust, liability and public participation.
-        </p>
-<button class="detail-button" data-detail="finding-06-4-detail" type="button">
-         More detail
-        </button>
-</div></details><p class="analysis-preview">Reports asked who could use the service, who could intervene and who would take responsibility after a failure.</p></article>
+Students raise affordability, smartphone access, accessible boarding, privacy and human support. One recalls abrupt braking on a shuttle; patrol reports question false alarms, bias and the authority to intervene. Some welcome passenger explanations, including language-model interfaces, while also discussing trust, liability and public participation.
+</p>
+<details id="finding-06-4-detail" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="finding-06-4-detail-title">
+Who can use the service, and who answers when it fails?
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+The access discussion includes people who cannot drive or use a smartphone, and the full journey rather than booking alone. A personal shuttle experience raises comfort questions but is not a fleet-wide braking rate. The patrol reports distinguish moving a vehicle from correctly classifying a threat and deciding who may act. Generated explanations can reassure passengers, yet must be checked against event records and uncertainty. The reports also connect adoption with maintenance, monitoring, training and workforce changes. Cleaner travel or reduced parking are aspirations that require evidence about occupancy, empty travel, energy sources and the trips displaced.
+</p>
+</div>
+</details></div></details><p class="analysis-preview">Reports asked who could use the service, who could intervene and who would take responsibility after a failure.</p></article>
 </section>
 <p class="teaching-interpretation">
-       The reports suggest evaluating a specific service rather than autonomy in the abstract: identify the users, operating conditions, responsibilities and desired outcome, then test it against a suitable baseline. The examples below separate driving roles, traffic arithmetic and fleet scheduling.
-      </p>
+The reports suggest evaluating a specific service rather than autonomy in the abstract: identify the users, operating conditions, responsibilities and desired outcome, then test it against a suitable baseline. The examples below separate driving roles, traffic arithmetic and fleet scheduling.
+</p>
 </div></div>
-</section>
-<section aria-labelledby="teaching-examples-title" class="lecture-section teaching-examples" id="teaching-examples">
+</section></details><div class="turn"><a href="#intro">Back</a><a class="primary" href="#analysis">Synthesis <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section><section class="panel" id="analysis" aria-label="Synthesis" tabindex="-1">
+        <div class="insight-deck" data-section="analysis" role="group" aria-label="Teaching perspective">
+      <div class="insight-head"><span>Teaching perspective</span><span class="star-count" role="status" hidden></span>
+        <button data-present hidden aria-label="Present slides in full screen" title="Present slides in full screen">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>
+          <span>Present</span>
+        </button>
+      </div>
+      <article class="insight-card" id="analysis-1" data-kind="path"
+                    aria-labelledby="analysis-1-title" tabindex="-1">
+          <div class="canvas"><div class="branches">
+        <div class="origin">Campus shuttle</div>
+        <svg aria-hidden="true" viewBox="0 0 300 56" preserveAspectRatio="none">
+          <path data-branch="0" d="M150 0V10 Q150 24 136 24H85Q71 24 71 38V56"/>
+          <path data-branch="1" d="M150 0V10 Q150 24 164 24H215Q229 24 229 38V56"/>
+        </svg><div class="fork"><div class="branch" data-branch="0">
+          <span>Add a vehicle</span><b>Shorter intervals</b></div><div class="branch" data-branch="1">
+          <span>Add a stop</span><b>A longer loop</b></div></div></div></div>
+          <div class="insight-copy"><p class="eyebrow">Trace the connection</p>
+          <h2 id="analysis-1-title">A proposed shuttle becomes a service</h2><p class="setup">The proposed service has two distinct planning decisions. Trace what each changes.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>Add a vehicle</button><button data-pick="1" aria-pressed="false"><span>B</span>Add a stop</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Follow both paths to earn a star.</p><p data-feedback="0"><strong>Add a vehicle.</strong> With the same loop time and even spacing, another vehicle reduces the gap between departures.</p><p data-feedback="1"><strong>Add a stop.</strong> Additional boarding time extends the loop. Without extra vehicles it can increase the gap.</p>
+          </div></div>
+        </article><article class="insight-card" id="analysis-2" data-kind="trial"
+                    aria-labelledby="analysis-2-title" tabindex="-1">
+          <div class="canvas"><div class="experiment"><h3>minutes between buses</h3><div class="measure" data-branch="0">
+          <div><span>Three buses</span><b>12</b></div>
+          <div class="track"><span style="--width:100.00%"></span></div></div><div class="measure" data-branch="1">
+          <div><span>Four buses</span><b>9</b></div>
+          <div class="track"><span style="--width:75.00%"></span></div></div></div></div>
+          <div class="insight-copy"><p class="eyebrow">Illustrative example</p>
+          <h2 id="analysis-2-title">Change the fleet</h2><p class="setup">The complete circuit takes 36 minutes. Assume even spacing and compare two fleet sizes.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>Three buses</button><button data-pick="1" aria-pressed="false"><span>B</span>Four buses</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Try both scenarios to earn a star.</p><p data-feedback="0"><strong>Three buses.</strong> Each vehicle completes one loop in 36 minutes. Three departures per loop give a 12-minute interval.</p><p data-feedback="1"><strong>Four buses.</strong> Four evenly spaced departures reduce the interval by three minutes.</p>
+          </div></div>
+        </article><article class="insight-card" id="analysis-3" data-kind="verdict" data-solution="1"
+                    aria-labelledby="analysis-3-title" tabindex="-1">
+          <div class="canvas"><div class="artboard"><img class="scene scene-06" src="../../assets/lecture-06.webp" alt=""></div>
+       <div class="verdict-tag" aria-hidden="true" hidden></div></div>
+          <div class="insight-copy"><p class="eyebrow">Test the conclusion</p>
+          <h2 id="analysis-3-title">Will the transfer work?</h2><p class="setup">A train leaves ten minutes after a passenger reaches the shuttle stop. What else do you need to test the connection?</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>The shuttle’s top speed</button><button data-pick="1" aria-pressed="false"><span>B</span>Wait, ride and walk times</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Choose the stronger conclusion to earn a star.</p><p data-feedback="0"><strong>Look again — The shuttle’s top speed.</strong> A speed figure cannot tell you when the shuttle arrives or how long the transfer takes.</p><p data-feedback="1"><strong>Supported — Wait, ride and walk times.</strong> Add all three durations and compare the total with the ten-minute window.</p>
+          </div></div>
+        </article>
+      <div class="slide-controls" hidden>
+        <button data-back aria-label="Previous insight"><span aria-hidden="true">←</span> Previous</button>
+        <div class="jump" role="group" aria-label="Choose an insight"><button data-jump="0" aria-label="Insight 1. A proposed shuttle becomes a service"
+                      aria-controls="analysis-1">01</button><button data-jump="1" aria-label="Insight 2. Change the fleet"
+                      aria-controls="analysis-2">02</button><button data-jump="2" aria-label="Insight 3. Will the transfer work?"
+                      aria-controls="analysis-3">03</button></div>
+        <button class="primary" data-advance>Next insight <span aria-hidden="true">→</span></button>
+        <a class="primary" href="#quiz" hidden>Quiz <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+        <details class="library"><summary>Reasoning and further examples</summary><p class="eyebrow">Teaching perspective</p><h2>How we read the evidence</h2>
+    <p class="deck">We separated examples already in operation from proposals, then asked who handles an exception. The exercise turns a fleet proposal into a testable waiting time.</p><section aria-labelledby="teaching-examples-title" class="lecture-section teaching-examples" id="teaching-examples">
 <div class="shell section-inner">
 <h2 id="teaching-examples-title">
-       Teaching examples
-      </h2>
+Teaching examples
+</h2>
 <article aria-labelledby="slide-responses-title" class="teaching-example" id="slide-responses">
 <h3 id="slide-responses-title">
-        Who performs driving and fallback when conditions change?
-       </h3>
+Who performs driving and fallback when conditions change?
+</h3>
 <p class="experiment-introduction">
-        Driving assistance and an automated driving system (ADS) assign different roles to the driver and system. This teaching example uses the lecture’s SAE-level discussion to distinguish L2 support, L3 conditional automation and L4 operation within a stated domain.
-       </p>
+Driving assistance and an automated driving system (ADS) assign different roles to the driver and system. This teaching example uses the lecture’s SAE-level discussion to distinguish L2 support, L3 conditional automation and L4 operation within a stated domain.
+</p>
 <p class="experiment-inputs">
-        Compare the role within the operating domain with the role as the feature approaches its boundary.
-       </p>
+Compare the role within the operating domain with the role as the feature approaches its boundary.
+</p>
 <p class="model-limitation">
-        The labels describe required roles; they do not certify a product’s safety or establish its operating domain.
-       </p>
+The labels describe required roles; they do not certify a product’s safety or establish its operating domain.
+</p>
 <div aria-label="Driving responsibility explorer" class="autonomy-lab">
 <div class="lab-controls">
 <div class="control-field">
 <label for="role-level">
-           Feature type
-          </label>
+Feature type
+</label>
 <select id="role-level">
 <option value="2">
-            Level 2 · driver support
-           </option>
+Level 2 · driver support
+</option>
 <option value="3">
-            Level 3 · conditional automation
-           </option>
+Level 3 · conditional automation
+</option>
 <option value="4">
-            Level 4 · high automation
-           </option>
+Level 4 · high automation
+</option>
 </select>
 </div>
 <div class="control-field">
 <label for="role-boundary">
-           Operating situation
-          </label>
+Operating situation
+</label>
 <select id="role-boundary">
 <option value="inside">
-            Within the feature’s stated domain
-           </option>
+Within the feature’s stated domain
+</option>
 <option value="exit">
-            Approaching a domain boundary
-           </option>
+Approaching a domain boundary
+</option>
 </select>
 </div>
 </div>
@@ -260,30 +316,130 @@
 </p>
 </div>
 </div>
-<button class="detail-button" data-detail="notes-slide-responses" type="button">
-        More detail
-       </button>
-</article>
+<details id="notes-slide-responses" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="notes-slide-responses-title">
+<span id="notes-title-slide-responses">
+Who performs driving and fallback when conditions change?
+</span>
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+The dynamic driving task covers vehicle motion and response to road events. At L0–L2 the driver performs that task and supervises any support feature. L1 supports either sustained steering or speed; L2 supports both while the driver supervises. At L3 the ADS performs the task within its domain, with a fallback-ready user expected to respond when required. At L4 the ADS performs both the task and fallback within its domain, without depending on passenger takeover; fallback may bring it to a minimal risk condition.
+</p>
+<p>
+L5 extends the driving and fallback roles across driver-manageable on-road conditions. An operating domain can limit roads, speed, weather or other conditions. L2+, incident logging and a driverless appearance are not additional SAE levels. Check each feature’s actual instructions and evidence.
+</p>
+<div class="table-scroll">
+<table class="autonomy-table">
+<caption>
+Feature roles · brief paraphrases of the SAE taxonomy
+</caption>
+<thead>
+<tr>
+<th>
+Level
+</th>
+<th>
+Name
+</th>
+<th>
+Role while engaged
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+L0
+</th>
+<td>
+No driving automation
+</td>
+<td>
+Driver performs the task; warnings or brief interventions may assist.
+</td>
+</tr>
+<tr>
+<th scope="row">
+L1
+</th>
+<td>
+Driver assistance
+</td>
+<td>
+Sustained steering OR speed support; driver supervises.
+</td>
+</tr>
+<tr>
+<th scope="row">
+L2
+</th>
+<td>
+Partial driving automation
+</td>
+<td>
+Sustained steering AND speed support; driver supervises.
+</td>
+</tr>
+<tr>
+<th scope="row">
+L3
+</th>
+<td>
+Conditional driving automation
+</td>
+<td>
+ADS performs the task in its domain; a fallback-ready user must respond when required.
+</td>
+</tr>
+<tr>
+<th scope="row">
+L4
+</th>
+<td>
+High driving automation
+</td>
+<td>
+ADS performs the task and fallback within its domain; no driver takeover is required.
+</td>
+</tr>
+<tr>
+<th scope="row">
+L5
+</th>
+<td>
+Full driving automation
+</td>
+<td>
+ADS performs the task and fallback across driver-manageable on-road conditions.
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details></article>
 <article aria-labelledby="slide-model-title" class="teaching-example" id="slide-model">
 <h3 id="slide-model-title">
-        How a vehicle turns observations into motion
-       </h3>
+How a vehicle turns observations into motion
+</h3>
 <p class="experiment-introduction">
-        The supplied deck identifies five functions: Sense, Perceive, Abstract, Plan and Control. This process explorer expands those lecture labels into a teaching interpretation of sensing, scene estimation, behavior prediction, maneuver selection and execution.
-       </p>
+The supplied deck identifies five functions: Sense, Perceive, Abstract, Plan and Control. This process explorer expands those lecture labels into a teaching interpretation of sensing, scene estimation, behavior prediction, maneuver selection and execution.
+</p>
 <p class="experiment-inputs">
-        The stages show what each function contributes and which information needs checking.
-       </p>
+The stages show what each function contributes and which information needs checking.
+</p>
 <p class="model-limitation">
-        A simplified functional loop; it does not run a vehicle controller or represent every system architecture.
-       </p>
+A simplified functional loop; it does not run a vehicle controller or represent every system architecture.
+</p>
 <div class="briefing-visual">
 <div aria-label="Five-step driving cognition" class="stage-grid" id="stage-grid">
 </div>
 <div aria-live="polite" class="stage-detail">
 <span class="stage-serial" id="stage-serial">
-          01
-         </span>
+01
+</span>
 <div>
 <h3 id="stage-title">
 </h3>
@@ -291,65 +447,77 @@
 </p>
 <div class="stage-connection">
 <b>
-            INPUT → DECISION → CHECK
-           </b>
+INPUT → DECISION → CHECK
+</b>
 <span id="stage-connection">
 </span>
 </div>
 </div>
 </div>
 </div>
-<button class="detail-button" data-detail="notes-slide-model" type="button">
-        More detail
-       </button>
-</article>
+<details id="notes-slide-model" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="notes-slide-model-title">
+<span id="notes-title-slide-model">
+How a vehicle turns observations into motion
+</span>
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+Perception and localization estimate a scene from sensors. Prediction retains plausible actions of other road users rather than treating an inferred intention as certain. Planning selects a feasible path and speed profile; control executes and monitors them as new observations arrive. Calibration, timing and uncertainty affect the whole loop. Model development is separate: relevant events are collected, data checked, candidates trained and validated, and approved changes released. Simulation contributes coverage but still needs correspondence with real conditions. Fleet operations need maintenance, monitoring and incident response.
+</p>
+<p>
+Cameras contribute image detail for signs, markings and objects; radar supplies range and relative motion, while LiDAR measures geometry and ultrasonic sensors support short-range detection. Satellite and inertial measurements help estimate vehicle state. Lighting, weather, obstructions, calibration, computation and cost affect these contributions. Sensor diversity alone does not prove robustness.
+</p>
+</div>
+</details></article>
 <article aria-labelledby="slide-future-title" class="teaching-example" id="slide-future">
 <h3 id="slide-future-title">
-        How does an assumed headway change idealized traffic flow?
-       </h3>
+How does an assumed headway change idealized traffic flow?
+</h3>
 <p class="experiment-introduction">
-        Headway is the time between successive vehicles passing the same point. This constructed teaching example connects the syllabus’s mixed-traffic topic with student interest in coordination: if one group is assigned a shorter headway, more vehicles can pass per hour in the arithmetic.
-       </p>
+Headway is the time between successive vehicles passing the same point. This constructed teaching example connects the syllabus’s mixed-traffic topic with student interest in coordination: if one group is assigned a shorter headway, more vehicles can pass per hour in the arithmetic.
+</p>
 <p class="experiment-inputs">
-        Change the automated share from 0–100% and its assumed headway from 0.8–3.0 seconds. Human-driven vehicles retain an assumed 2.0-second headway. The outputs show mean headway, idealized vehicles per hour and the percentage change from the 1,800-vehicle/hour baseline.
-       </p>
+Change the automated share from 0–100% and its assumed headway from 0.8–3.0 seconds. Human-driven vehicles retain an assumed 2.0-second headway. The outputs show mean headway, idealized vehicles per hour and the percentage change from the 1,800-vehicle/hour baseline.
+</p>
 <p class="model-limitation">
-        Steady single-lane arithmetic; it neither simulates traffic nor validates a safe following gap or road capacity.
-       </p>
+Steady single-lane arithmetic; it neither simulates traffic nor validates a safe following gap or road capacity.
+</p>
 <div aria-label="Mixed traffic headway sensitivity" class="autonomy-lab">
 <div class="lab-controls">
 <label for="traffic-share">
-          Automated vehicle share
-          <output for="traffic-share" id="traffic-share-value">
+Automated vehicle share
+<output for="traffic-share" id="traffic-share-value">
 </output>
-<input id="traffic-share" max="100" min="0" step="5" type="range" value="50"/>
+<input id="traffic-share" max="100" min="0" step="5" type="range" value="50">
 </label>
 <label for="traffic-headway">
-          Automated crossing headway
-          <output for="traffic-headway" id="traffic-headway-value">
+Automated crossing headway
+<output for="traffic-headway" id="traffic-headway-value">
 </output>
-<input id="traffic-headway" max="3" min="0.8" step="0.1" type="range" value="1.2"/>
+<input id="traffic-headway" max="3" min="0.8" step="0.1" type="range" value="1.2">
 </label>
 </div>
 <div aria-live="polite" class="lab-results">
 <div>
 <span>
-           MEAN CROSSING HEADWAY
-          </span>
+MEAN CROSSING HEADWAY
+</span>
 <strong id="traffic-mean">
 </strong>
 </div>
 <div>
 <span>
-           IDEALIZED FLOW
-          </span>
+IDEALIZED FLOW
+</span>
 <strong id="traffic-flow">
 </strong>
 </div>
 <div>
 <span>
-           VS HUMAN-ONLY ASSUMPTION
-          </span>
+VS HUMAN-ONLY ASSUMPTION
+</span>
 <strong id="traffic-change">
 </strong>
 </div>
@@ -357,66 +525,78 @@
 <p id="traffic-explanation">
 </p>
 <button class="lab-reset" id="traffic-reset" type="button">
-         Reset headway example
-        </button>
+Reset headway example
+</button>
 </div>
-<button class="detail-button" data-detail="notes-slide-future" type="button">
-        More detail
-       </button>
-</article>
+<details id="notes-slide-future" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="notes-slide-future-title">
+<span id="notes-title-slide-future">
+How does an assumed headway change idealized traffic flow?
+</span>
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+Let p be automated share as a fraction and hAV its assigned headway in seconds. The model averages assigned crossing headways: h̄ = (1 − p)×2.0 + p×hAV. It then computes q = 3600/h̄ vehicles/hour and change = (2.0/h̄ − 1)×100%. At p = 0.5 and hAV = 1.2 s, h̄ = 1.6 s and q = 2,250 vehicles/hour, 25% above the assumed human-only baseline. A larger automated share helps only when its assumed headway is shorter; at 2.0 s there is no arithmetic change, and above 2.0 s flow falls.
+</p>
+<p>
+The inputs are illustrative, not measurements or recommendations. Continuous demand, homogeneous assigned headways and a single stream are assumed. Following-pair behavior, stop-and-go dynamics, queues, lane changes, signals, network routing, pedestrian interactions and safety constraints are absent. Stern et al.’s ring-road field experiment and SUMO documentation offer further study of dynamics, distinct from this calculator.
+</p>
+</div>
+</details></article>
 <article aria-labelledby="slide-capacity-title" class="teaching-example" id="slide-capacity">
 <h3 id="slide-capacity-title">
-        How many available shuttles are needed for the departure interval?
-       </h3>
+How many available shuttles are needed for the departure interval?
+</h3>
 <p class="experiment-introduction">
-        A campus–metro shuttle proposal raises a different capacity question: how many vehicles can complete a service cycle while departures remain evenly spaced? This constructed calculator is motivated by that student proposal; its cycle time and other inputs are illustrative, not an operating timetable.
-       </p>
+A campus–metro shuttle proposal raises a different capacity question: how many vehicles can complete a service cycle while departures remain evenly spaced? This constructed calculator is motivated by that student proposal; its cycle time and other inputs are illustrative, not an operating timetable.
+</p>
 <p class="experiment-inputs">
-        Set the cycle time from 15–60 minutes, the available fleet from 2–20 vehicles and the desired departure interval from 2–10 minutes. A cycle is the time before a vehicle can begin the next departure, including the travel, stops, recovery and any charging time assigned to it.
-       </p>
+Set the cycle time from 15–60 minutes, the available fleet from 2–20 vehicles and the desired departure interval from 2–10 minutes. A cycle is the time before a vehicle can begin the next departure, including the travel, stops, recovery and any charging time assigned to it.
+</p>
 <p class="model-limitation">
-        Identical cycles and equal spacing; reserves, disruptions and passenger demand need separate planning.
-       </p>
+Identical cycles and equal spacing; reserves, disruptions and passenger demand need separate planning.
+</p>
 <div aria-label="Shuttle service capacity calculator" class="autonomy-lab">
 <div class="lab-controls three">
 <label for="shuttle-cycle">
-          Full cycle time
-          <output for="shuttle-cycle" id="shuttle-cycle-value">
+Full cycle time
+<output for="shuttle-cycle" id="shuttle-cycle-value">
 </output>
-<input id="shuttle-cycle" max="60" min="15" step="1" type="range" value="30"/>
+<input id="shuttle-cycle" max="60" min="15" step="1" type="range" value="30">
 </label>
 <label for="shuttle-fleet">
-          Available vehicles
-          <output for="shuttle-fleet" id="shuttle-fleet-value">
+Available vehicles
+<output for="shuttle-fleet" id="shuttle-fleet-value">
 </output>
-<input id="shuttle-fleet" max="20" min="2" step="1" type="range" value="8"/>
+<input id="shuttle-fleet" max="20" min="2" step="1" type="range" value="8">
 </label>
 <label for="shuttle-target">
-          Target departure interval
-          <output for="shuttle-target" id="shuttle-target-value">
+Target departure interval
+<output for="shuttle-target" id="shuttle-target-value">
 </output>
-<input id="shuttle-target" max="10" min="2" step="0.5" type="range" value="3"/>
+<input id="shuttle-target" max="10" min="2" step="0.5" type="range" value="3">
 </label>
 </div>
 <div aria-live="polite" class="lab-results">
 <div>
 <span>
-           IDEAL DEPARTURE INTERVAL
-          </span>
+IDEAL DEPARTURE INTERVAL
+</span>
 <strong id="shuttle-interval">
 </strong>
 </div>
 <div>
 <span>
-           MINIMUM AVAILABLE FLEET
-          </span>
+MINIMUM AVAILABLE FLEET
+</span>
 <strong id="shuttle-required">
 </strong>
 </div>
 <div>
 <span>
-           MEETS INTERVAL TARGET?
-          </span>
+MEETS INTERVAL TARGET?
+</span>
 <strong id="shuttle-status">
 </strong>
 </div>
@@ -424,457 +604,170 @@
 <p id="shuttle-explanation">
 </p>
 <button class="lab-reset" id="shuttle-reset" type="button">
-         Reset shuttle example
-        </button>
+Reset shuttle example
+</button>
 </div>
-<button class="detail-button" data-detail="notes-slide-capacity" type="button">
-        More detail
-       </button>
-</article>
+<details id="notes-slide-capacity" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="notes-slide-capacity-title">
+<span id="notes-title-slide-capacity">
+How many available shuttles are needed for the departure interval?
+</span>
+</h4>
+</div>
+<div class="dialog-content">
+<p>
+For cycle time C minutes, N available vehicles and target interval H minutes, ideal interval = C/N and required fleet = ceil(C/H). The available fleet meets the arithmetic target when C/N ≤ H. At the defaults C = 30 min, N = 8 and H = 3 min, the interval is 3.75 min and the required fleet is 10: two more available vehicles, before any reserve allowance. Corresponding theoretical frequency is 60/(C/N) departures/hour; this is 16 at the default fleet and 20 at the target interval.
+</p>
+<p>
+Vehicles unavailable for charging, maintenance or faults should not be counted in N; do not also charge the same downtime twice through C. The arithmetic does not schedule individual batteries or vehicles. Reserve fleet, variability in dwell and travel time, staff, stop access, passenger capacity, crowding and disruption recovery determine whether a real service can meet the desired interval. The student’s eight-vehicle/three-minute proposal motivates checking the relationship but supplies no measured 30-minute cycle.
+</p>
+</div>
+</details></article>
 <article aria-labelledby="slide-world-title" class="teaching-example" id="slide-world">
 <h3 id="slide-world-title">
-        What evidence would justify starting or expanding this service?
-       </h3>
+What evidence would justify starting or expanding this service?
+</h3>
 <p class="experiment-introduction">
-        A proposed benefit becomes an evaluation question once its baseline and operating conditions are specified. This teaching interpretation follows the students’ concerns about comfort, access, cost, privacy and accountability.
-       </p>
-<button class="detail-button" data-detail="notes-slide-world" type="button">
-        More detail
-       </button>
-</article>
+A proposed benefit becomes an evaluation question once its baseline and operating conditions are specified. This teaching interpretation follows the students’ concerns about comfort, access, cost, privacy and accountability.
+</p>
+<details id="notes-slide-world" class="note"><summary>Full notes</summary><div class="dialog-heading">
+<h4 id="notes-slide-world-title">
+<span id="notes-title-slide-world">
+What evidence would justify starting or expanding this service?
+</span>
+</h4>
 </div>
-</section>
-<section aria-labelledby="resources-title" class="lecture-section resources-section" id="resources">
+<div class="dialog-content">
+<p>
+Define the operating domain, expected users, hazards and fallback arrangements. Choose measures for the claim being tested: safety outcomes per exposure, uncomfortable braking, service reliability, wait time, passenger capacity, full costs and accessibility. Compare the results with a suitable baseline and include uncertainty. Assess maintenance, charging, incident support, data retention and loss of connectivity. A signal-priority request remains an input to a constrained traffic-control decision; it does not remove pedestrian conflicts. Company safety materials apply to their stated routes, exposure and methods.
+</p>
+<p>
+A market forecast, a large fleet, simulated miles, an incident log or a fluent generated explanation alone does not validate the service.
+</p>
+<p>
+Accessibility covers boarding, accessible stops, assistance, emergency communication and recovery, alongside booking. Patrol systems also need a separate evaluation of threat classification, false alarms and human authority to intervene. Environmental claims should account for electricity sources, occupancy, empty repositioning and the trips replaced. A service budget includes monitoring, training, charging, insurance and incident support.
+</p>
+</div>
+</details></article>
+</div>
+</section></details><div class="turn"><a href="#work">Back</a><a class="primary" href="#quiz">Quiz <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section><section class="panel" id="quiz" aria-label="Quiz" tabindex="-1">
+        <h2 id="quiz-title">Test your reasoning</h2>
+    <p id="quiz-status" role="status">12 practice questions</p><div class="question" data-key="2"><fieldset><legend>An L2 feature is steering and maintaining speed on a motorway. No takeover alert is active. Who must monitor the road and respond to hazards?</legend><label><input type="radio" name="q0" value="0"><span>The driver after the feature issues a request to resume the driving task.</span></label><label><input type="radio" name="q0" value="1"><span>The system within its domain, with the driver receptive to a later request.</span></label><label><input type="radio" name="q0" value="2"><span>The driver continuously, including while both assistance functions are active.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>The driver continuously, including while both assistance functions are active.</b></p><p>L2 combines steering and speed support while the driver supervises the road. Waiting for a request confuses that role with L3 conditional automation.</p><a href="#slide-responses">Driving roles</a></details></div><div class="question" data-key="1"><fieldset><legend>An L3 ADS approaches its stated operating boundary and requests intervention. Which role should the operating plan have prepared for?</legend><label><input type="radio" name="q1" value="0"><span>A passenger whose role is limited to reporting the event after the system stops.</span></label><label><input type="radio" name="q1" value="1"><span>A fallback-ready user able to respond and assume the required driving or fallback role.</span></label><label><input type="radio" name="q1" value="2"><span>A remote fleet observer whose presence removes the fallback-ready user’s role.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>A fallback-ready user able to respond and assume the required driving or fallback role.</b></p><p>L3 expects a fallback-ready user to respond when required. Remote support can assist operations but does not by itself change the feature’s required role.</p><a href="#slide-responses">Conditional automation</a></details></div><div class="question" data-key="0"><fieldset><legend>A shuttle is described as L4 on a defined route in specified weather. As a domain boundary approaches, which plan is consistent with L4?</legend><label><input type="radio" name="q2" value="0"><span>Have the ADS perform fallback without depending on passenger takeover.</span></label><label><input type="radio" name="q2" value="1"><span>Request passenger takeover as the required means of completing driving-task fallback.</span></label><label><input type="radio" name="q2" value="2"><span>Continue beyond the stated domain because the route’s map remains available onboard.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Have the ADS perform fallback without depending on passenger takeover.</b></p><p>L4 includes the ADS’s driving-task fallback within its domain. A limited domain does not transfer that responsibility to a passenger or permit unrestricted operation.</p><a href="#slide-responses">Domain boundaries</a></details></div><div class="question" data-key="1"><fieldset><legend>Two shuttle vendors provide incident logs and use the same L4 label. Which comparison best establishes what those descriptions mean?</legend><label><input type="radio" name="q3" value="0"><span>Compare total logged incidents without adjusting for routes or operating exposure.</span></label><label><input type="radio" name="q3" value="1"><span>Check actual driving/fallback roles and domains, then assess the relevant safety evidence.</span></label><label><input type="radio" name="q3" value="2"><span>Rank the labels by sensor count, using the larger suite as the higher automation level.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Check actual driving/fallback roles and domains, then assess the relevant safety evidence.</b></p><p>J3016 classifies feature roles. Logs, sensor counts and matching labels are not safety certification or an exposure-adjusted comparison of performance.</p><a href="https://saemobilus.sae.org/standards/j3016_202104-taxonomy-definitions-terms-related-driving-automation-systems-road-motor-vehicles">SAE taxonomy</a></details></div><div class="question" data-key="2"><fieldset><legend>A system has identified a cyclist and predicted several possible movements. It now chooses a path and speed profile around that uncertainty. Which function is this?</legend><label><input type="radio" name="q4" value="0"><span>Perceive: infer scene objects and their state from the available sensor observations.</span></label><label><input type="radio" name="q4" value="1"><span>Control: track the selected maneuver through steering, braking and propulsion.</span></label><label><input type="radio" name="q4" value="2"><span>Plan: select a feasible maneuver using the scene, predictions and constraints.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Plan: select a feasible maneuver using the scene, predictions and constraints.</b></p><p>Selecting motion is planning. Perception supplies the scene and control executes the chosen motion; all are revisited as new information arrives.</p><a href="#slide-model">Vehicle decision loop</a></details></div><div class="question" data-key="0"><fieldset><legend>A fleet records a rare pedestrian interaction missing from the training set. Which sequence best supports a defensible software update?</legend><label><input type="radio" name="q5" value="0"><span>Check the data, train and validate a candidate, then release it under controls.</span></label><label><input type="radio" name="q5" value="1"><span>Retrain on the event and release directly, relying on live monitoring for validation.</span></label><label><input type="radio" name="q5" value="2"><span>Add the event to simulation and infer that the new case is covered in all weather.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Check the data, train and validate a candidate, then release it under controls.</b></p><p>A collected event is input to development, not proof of improvement. Candidate validation and controlled release are needed before changing production behavior.</p><a href="#slide-model">Model development</a></details></div><div class="question" data-key="2"><fieldset><legend>A connected bus requests a green extension as pedestrians approach the crossing. How should the controller interpret the request?</legend><label><input type="radio" name="q6" value="0"><span>As a scheduled entitlement to priority, subject only to the bus’s current delay.</span></label><label><input type="radio" name="q6" value="1"><span>As confirmation that the bus’s onboard sensors have already cleared the crossing.</span></label><label><input type="radio" name="q6" value="2"><span>As one input to a decision that still checks crossing and traffic constraints.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>As one input to a decision that still checks crossing and traffic constraints.</b></p><p>A priority request communicates a service need; it does not establish a conflict-free crossing or remove signal-control constraints. Message freshness and failure handling also matter.</p><a href="#slide-evidence">Connected-service evidence</a></details></div><div class="question" data-key="0"><fieldset><legend>A route search offers a cheaper trip with two transfers and a faster direct trip. The traveler has limited walking tolerance. Which comparison best fits the application study?</legend><label><input type="radio" name="q7" value="0"><span>Compare fare, timing, transfers and walking constraints with current operating information.</span></label><label><input type="radio" name="q7" value="1"><span>Choose the cheapest listed route, treating transfer walking as included in the fare.</span></label><label><input type="radio" name="q7" value="2"><span>Choose the shortest listed time, treating available accessibility as identical across routes.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Compare fare, timing, transfers and walking constraints with current operating information.</b></p><p>Journey usefulness depends on the traveler’s constraints as well as time and fare. Route-search output does not justify assumptions about accessibility or the provider’s unpublished algorithm.</p><a href="#slide-evidence">Application reports</a></details></div><div class="question" data-key="1"><fieldset><legend>The traffic example assigns 2.0 s headway to human-driven vehicles and 1.2 s to automated vehicles, with automated share 50%. Which calculation matches the model?</legend><label><input type="radio" name="q8" value="0"><span>1,800 veh/h, using the human headway for the complete mixed stream.</span></label><label><input type="radio" name="q8" value="1"><span>2,250 veh/h, dividing 3,600 by the mixed mean headway of 1.6 s.</span></label><label><input type="radio" name="q8" value="2"><span>2,400 veh/h, averaging the two separate flows of 1,800 and 3,000.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>2,250 veh/h, dividing 3,600 by the mixed mean headway of 1.6 s.</b></p><p>The model first averages headways: 0.5×2.0 + 0.5×1.2 = 1.6 s. Then q = 3600/1.6 = 2250 veh/h. Averaging flows gives a different result and is not its formula.</p><a href="#slide-future">Headway example</a></details></div><div class="question" data-key="1"><fieldset><legend>A shuttle has a 30-minute cycle and a three-minute target departure interval. Eight vehicles are available for service. Which conclusion follows before reserve allowances?</legend><label><input type="radio" name="q9" value="0"><span>Eight suffice because 30/8 rounds down to the three-minute target interval.</span></label><label><input type="radio" name="q9" value="1"><span>Ten are needed ideally; eight give a 3.75-minute interval, before disruptions.</span></label><label><input type="radio" name="q9" value="2"><span>Twelve are needed ideally, because every departure requires a separate reserve.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Ten are needed ideally; eight give a 3.75-minute interval, before disruptions.</b></p><p>Required fleet = ceil(30/3) = 10. Eight vehicles give 30/8 = 3.75 minutes. Reserves and variability are additional planning questions, not included in that minimum.</p><a href="#slide-capacity">Shuttle service example</a></details></div><div class="question" data-key="0"><fieldset><legend>A student microhub concept predicts 40% lower cost per parcel. Which evaluation would most directly test that claim?</legend><label><input type="radio" name="q10" value="0"><span>Compare full costs per delivered parcel with a matched baseline, including added handling.</span></label><label><input type="radio" name="q10" value="1"><span>Count fewer vans entering the district and treat that change as the cost reduction.</span></label><label><input type="radio" name="q10" value="2"><span>Compare planned vehicle purchase prices and omit sorting, labor and failed deliveries.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Compare full costs per delivered parcel with a matched baseline, including added handling.</b></p><p>The prediction needs a baseline and full operational accounting. A van-count reduction or vehicle-price comparison alone does not measure delivered-parcel costs.</p><a href="#slide-evidence">Application evidence</a></details></div><div class="question" data-key="2"><fieldset><legend>An LLM gives a clear explanation for a shuttle’s abrupt braking. Which review most directly tests whether the explanation is faithful to the event?</legend><label><input type="radio" name="q11" value="0"><span>Compare the wording with the vehicle manual and check that the tone is reassuring.</span></label><label><input type="radio" name="q11" value="1"><span>Ask passengers to rate readability and compare the ratings across language versions.</span></label><label><input type="radio" name="q11" value="2"><span>Compare it with sensor and control records, checking uncertainty and contradictions.</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Compare it with sensor and control records, checking uncertainty and contradictions.</b></p><p>Readability and familiar terminology matter for communication, but they do not establish why the event occurred. A faithful explanation must agree with the event evidence and its limits.</p><a href="#slide-world">Trust and service evaluation</a></details></div>
+    <div class="quiz-actions" hidden><button class="primary" data-check disabled>Check answer</button><button class="primary" data-next hidden>Next question</button><button data-reset>Restart</button></div><div class="turn"><a href="#analysis">Back</a><a class="primary" href="#reading">Sources <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section><section class="panel" id="reading" aria-label="Sources" tabindex="-1">
+        <section aria-labelledby="resources-title" class="lecture-section resources-section" id="resources">
 <div class="shell section-inner">
 <h2 id="resources-title">
-       Resources
-      </h2>
+Resources
+</h2>
 <p>
-       These sources distinguish driving roles, traffic models and application evidence.
-      </p>
+These sources distinguish driving roles, traffic models and application evidence.
+</p>
 <ol class="reference-list">
 <li>
 <a href="https://www.youtube.com/watch?v=iHzzSao6ypE&amp;t=66s" rel="noopener noreferrer" target="_blank">
-         Course prereading (2025). Fundamental problem of traffic. Syllabus-specified video.
-        </a>
+Course prereading (2025). Fundamental problem of traffic. Syllabus-specified video.
+</a>
 <p class="reference-annotation">
-         Syllabus prereading; the field experiment below provides related reading on stop-and-go traffic.
-        </p>
+Syllabus prereading; the field experiment below provides related reading on stop-and-go traffic.
+</p>
 </li>
 <li>
 <a href="https://saemobilus.sae.org/standards/j3016_202104-taxonomy-definitions-terms-related-driving-automation-systems-road-motor-vehicles" rel="noopener noreferrer" target="_blank">
-         SAE International (2021). Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles. J3016_202104.
-        </a>
+SAE International (2021). Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles. J3016_202104.
+</a>
 <p class="reference-annotation">
-         Classification of feature roles; full standard access may require a subscription.
-        </p>
+Classification of feature roles; full standard access may require a subscription.
+</p>
 </li>
 <li>
 <a href="https://go.sae.org/rs/525-RCG-129/images/AVSC00003202006.pdf" rel="noopener noreferrer" target="_blank">
-         Automated Vehicle Safety Consortium (2020). AVSC Best Practice for Passenger-Initiated Emergency Trip Interruption. AVSC00003202006.
-        </a>
+Automated Vehicle Safety Consortium (2020). AVSC Best Practice for Passenger-Initiated Emergency Trip Interruption. AVSC00003202006.
+</a>
 <p class="reference-annotation">
-         Companion guidance on trip interruption, distinct from the lecture deck.
-        </p>
+Companion guidance on trip interruption, distinct from the lecture deck.
+</p>
 </li>
 <li>
 <a href="https://www.itskrs.its.dot.gov/briefings/executive-briefing/connected-vehicle-pilot-deployment-program-2024-update" rel="noopener noreferrer" target="_blank">
-         U.S. Department of Transportation (2024). Connected Vehicle Pilot Deployment Program (2024 Update). ITS Deployment Evaluation.
-        </a>
+U.S. Department of Transportation (2024). Connected Vehicle Pilot Deployment Program (2024 Update). ITS Deployment Evaluation.
+</a>
 <p class="reference-annotation">
-         Pilot-specific evaluations and interoperability; the live briefing was updated in December 2025.
-        </p>
+Pilot-specific evaluations and interoperability; the live briefing was updated in December 2025.
+</p>
 </li>
 <li>
 <a href="https://sumo.dlr.de/docs/Simulation/Basic_Definition.html" rel="noopener noreferrer" target="_blank">
-         Eclipse SUMO (n.d.). Basic Definition. SUMO Documentation.
-        </a>
+Eclipse SUMO (n.d.). Basic Definition. SUMO Documentation.
+</a>
 <p class="reference-annotation">
-         Networks, demand and inputs needed for a microscopic simulation.
-        </p>
+Networks, demand and inputs needed for a microscopic simulation.
+</p>
 </li>
 <li>
 <a href="https://arxiv.org/abs/1705.01693" rel="noopener noreferrer" target="_blank">
-         Stern, R. E., et al. (2018). Dissipation of stop-and-go waves via control of autonomous vehicles: Field experiments. Transportation Research Part C, 89, 205–221; preprint posted 2017.
-        </a>
+Stern, R. E., et al. (2018). Dissipation of stop-and-go waves via control of autonomous vehicles: Field experiments. Transportation Research Part C, 89, 205–221; preprint posted 2017.
+</a>
 <p class="reference-annotation">
-         Controlled ring-road experiment; its results do not validate the headway calculator.
-        </p>
+Controlled ring-road experiment; its results do not validate the headway calculator.
+</p>
 </li>
 <li>
 <a href="https://transit.yahoo.co.jp/" rel="noopener noreferrer" target="_blank">
-         Yahoo! Japan (n.d.). Yahoo! Transit: route search, timetables and operating information.
-        </a>
+Yahoo! Japan (n.d.). Yahoo! Transit: route search, timetables and operating information.
+</a>
 <p class="reference-annotation">
-         Official service studied in a student report.
-        </p>
+Official service studied in a student report.
+</p>
 </li>
 <li>
 <a href="https://www.tesla.com/support/fsd" rel="noopener noreferrer" target="_blank">
-         Tesla (n.d.). Full Self-Driving (Supervised). Tesla Support.
-        </a>
+Tesla (n.d.). Full Self-Driving (Supervised). Tesla Support.
+</a>
 <p class="reference-annotation">
-         Current product instructions require active driver supervision; read separately from historical deck claims.
-        </p>
+Current product instructions require active driver supervision; read separately from historical deck claims.
+</p>
 </li>
 <li>
 <a href="https://waymo.com/safety/" rel="noopener noreferrer" target="_blank">
-         Waymo (n.d.). Safety. Company safety materials.
-        </a>
+Waymo (n.d.). Safety. Company safety materials.
+</a>
 <p class="reference-annotation">
-         Interpret claims with their operating area, exposure, comparator and methodology.
-        </p>
+Interpret claims with their operating area, exposure, comparator and methodology.
+</p>
 </li>
 </ol>
 <p class="source-note">
 <strong>
-        Source note.
-       </strong>
-       The lecture and student reports date to Fall 2025. Companion links were last recorded as checked in October 2026 and may have changed since. Research findings and company descriptions should be interpreted in the context of their original publication dates and operating conditions.
-      </p>
-
+Source note.
+</strong>
+The lecture and student reports date to Fall 2025. Companion links were last recorded as checked in October 2026 and may have changed since. Research findings and company descriptions should be interpreted in the context of their original publication dates and operating conditions.
+</p>
 <div class="lecturer-profile">
 <h2>
-        Lecturer profile
-       </h2>
+Lecturer profile
+</h2>
 <p>
-        Bokui Chen is an associate professor at Tsinghua Shenzhen International Graduate School. He is the lecturer named for this session in the Fall 2025 syllabus and on the supplied autonomous-driving deck.
-       </p>
+Bokui Chen is an associate professor at Tsinghua Shenzhen International Graduate School. He is the lecturer named for this session in the Fall 2025 syllabus and on the supplied autonomous-driving deck.
+</p>
 <p>
 <a href="https://www.sigs.tsinghua.edu.cn/cbk_en/main.htm" rel="noopener noreferrer" target="_blank">
-         Official faculty profile
-        </a>
+Official faculty profile
+</a>
 </p>
 </div><details class="context-disclosure"><summary>Full lecture overview</summary><p>Bokui Chen’s lecture connects autonomous-driving technology with transport services. The supplied deck introduces driver/system roles, sensors and fusion, the steps from sensing to vehicle control, fleet data development, vehicle-to-everything (V2X) communication and vehicle operations. It compares industry approaches and applications in robotaxis, public transit, freight, ports, mines, delivery and campus services, then raises adoption and trust questions. The syllabus also planned microscopic traffic simulation and mixed traffic; the supplied deck does not establish that those models were taught in detail. The traffic and shuttle calculators below are later teaching examples, with explicit assumptions.</p></details>
 </div>
-</section>
-<section aria-labelledby="quiz-title" class="lecture-section quiz-section" id="quiz">
-<div class="shell section-inner">
-<h2 id="quiz-title">
-       Quiz
-      </h2>
-<p>
-       Twelve practice questions on driving roles, vehicle decisions, connected services and capacity assumptions; they do not affect the course grade.
-      </p>
-<div class="quiz-board">
-<div class="quiz-main">
-<div class="quiz-head">
-<span class="quiz-status" id="quiz-status">
-</span>
-<span aria-hidden="true" class="quiz-track">
-<i id="quiz-progress">
-</i>
-</span>
-</div>
-<div class="quiz-topic" id="quiz-topic">
-</div>
-<div class="question" id="quiz-question">
-</div>
-<div class="choices" id="quiz-choices">
-</div>
-<div aria-live="polite" class="feedback" id="quiz-feedback">
-</div>
-<div class="quiz-controls">
-<button class="next-button" disabled="" id="quiz-next" type="button">
-          Next
-         </button>
-<button class="next-button" hidden="" id="quiz-restart" type="button">
-          Restart
-         </button>
-</div>
-</div>
-</div>
-</div>
-</section>
-<dialog aria-labelledby="assignment-06-detail-title" class="evidence-dialog" id="assignment-06-detail">
-<div class="dialog-heading">
-<h2 id="assignment-06-detail-title">
-       Original lecture assignment
-      </h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       Write a 2-page report to introduce a smart transportation application.
-      </p>
-<p>
-       The theme headings organize the submitted work; they are not additional assignment questions.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="finding-06-2-detail-title" class="evidence-dialog" id="finding-06-2-detail">
-<div class="dialog-heading">
-<h2 id="finding-06-2-detail-title">
-       Freight and shuttle ideas need an operating plan
-      </h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       The shuttle proposal specifies a route, stops, eight starter vehicles, three-minute peak departures, charging, a staged pilot and reliability targets. A timetable still needs a measured cycle time and enough vehicles actually available at each moment. The freight-platoon report raises coordinated braking, cut-ins, connectivity, maintenance and cross-border rules. The CityFlow microhub concept proposes combining parcels from several carriers for cargo-bike delivery; its percentage savings are scenario claims without a measured baseline. It is a student concept, distinct from the similarly named traffic simulator.
-      </p>
-<p>
-       Mixed-traffic discussion in another report considers ring/grid models and local versus network routing, but its thresholds were not verified by the supplied deck.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="finding-06-3-detail-title" class="evidence-dialog" id="finding-06-3-detail">
-<div class="dialog-heading">
-<h2 id="finding-06-3-detail-title">
-       Autonomous operation requires more than a sensor list
-      </h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       Some reports present sensor fusion as a route to stronger robustness; a more qualified comparison considers hardware costs and how failures will be tested. The lecture’s five steps are a simplified functional loop, not a mandatory implementation architecture. Fleet data can support model development, but a collected event does not automatically improve or rewrite a live controller. Data checking, candidate training, validation and controlled release are separate from current vehicle control. SAE levels classify driving features and required roles; they are not safety certificates, an inevitable sequence of upgrades or proof that a vehicle without a visible driver is L4.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="finding-06-4-detail-title" class="evidence-dialog" id="finding-06-4-detail">
-<div class="dialog-heading">
-<h2 id="finding-06-4-detail-title">
-       Who can use the service, and who answers when it fails?
-      </h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       The access discussion includes people who cannot drive or use a smartphone, and the full journey rather than booking alone. A personal shuttle experience raises comfort questions but is not a fleet-wide braking rate. The patrol reports distinguish moving a vehicle from correctly classifying a threat and deciding who may act. Generated explanations can reassure passengers, yet must be checked against event records and uncertainty. The reports also connect adoption with maintenance, monitoring, training and workforce changes. Cleaner travel or reduced parking are aspirations that require evidence about occupancy, empty travel, energy sources and the trips displaced.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="notes-slide-evidence-title" class="evidence-dialog" id="notes-slide-evidence">
-<div class="dialog-heading">
-<h2 id="notes-slide-evidence-title">
-<span id="notes-title-slide-evidence">
-        Connected transport proposals and their evidence
-       </span>
-</h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       The Yahoo! Transit report provides a concrete traveler decision: compare routes that differ in time, cost and transfers. The official service verifies route searches, timetables and operating information, but not the report’s claims about an internal AI algorithm, language coverage, popularity or congestion reduction. CAMP and SmartFleet are student concepts. One report develops Apollo Connect and Traffic Pulse as complementary proposals. Their vehicle/edge/cloud and shared-observation ideas would require rules for data freshness, access, privacy and failure handling.
-      </p>
-<p>
-       Vehicle-to-vehicle, infrastructure, pedestrian and network links carry different information. Their messages need timely, authentic and interoperable handling. A bus-priority request is one input to signal control, with pedestrian and other traffic constraints still relevant. The USDOT pilot briefing in Resources reports evaluations specific to its sites and conditions.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="notes-slide-responses-title" class="evidence-dialog" id="notes-slide-responses">
-<div class="dialog-heading">
-<h2 id="notes-slide-responses-title">
-<span id="notes-title-slide-responses">
-        Who performs driving and fallback when conditions change?
-       </span>
-</h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       The dynamic driving task covers vehicle motion and response to road events. At L0–L2 the driver performs that task and supervises any support feature. L1 supports either sustained steering or speed; L2 supports both while the driver supervises. At L3 the ADS performs the task within its domain, with a fallback-ready user expected to respond when required. At L4 the ADS performs both the task and fallback within its domain, without depending on passenger takeover; fallback may bring it to a minimal risk condition.
-      </p>
-<p>
-       L5 extends the driving and fallback roles across driver-manageable on-road conditions. An operating domain can limit roads, speed, weather or other conditions. L2+, incident logging and a driverless appearance are not additional SAE levels. Check each feature’s actual instructions and evidence.
-      </p>
-<div class="table-scroll">
-<table class="autonomy-table">
-<caption>
-         Feature roles · brief paraphrases of the SAE taxonomy
-        </caption>
-<thead>
-<tr>
-<th>
-           Level
-          </th>
-<th>
-           Name
-          </th>
-<th>
-           Role while engaged
-          </th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">
-           L0
-          </th>
-<td>
-           No driving automation
-          </td>
-<td>
-           Driver performs the task; warnings or brief interventions may assist.
-          </td>
-</tr>
-<tr>
-<th scope="row">
-           L1
-          </th>
-<td>
-           Driver assistance
-          </td>
-<td>
-           Sustained steering OR speed support; driver supervises.
-          </td>
-</tr>
-<tr>
-<th scope="row">
-           L2
-          </th>
-<td>
-           Partial driving automation
-          </td>
-<td>
-           Sustained steering AND speed support; driver supervises.
-          </td>
-</tr>
-<tr>
-<th scope="row">
-           L3
-          </th>
-<td>
-           Conditional driving automation
-          </td>
-<td>
-           ADS performs the task in its domain; a fallback-ready user must respond when required.
-          </td>
-</tr>
-<tr>
-<th scope="row">
-           L4
-          </th>
-<td>
-           High driving automation
-          </td>
-<td>
-           ADS performs the task and fallback within its domain; no driver takeover is required.
-          </td>
-</tr>
-<tr>
-<th scope="row">
-           L5
-          </th>
-<td>
-           Full driving automation
-          </td>
-<td>
-           ADS performs the task and fallback across driver-manageable on-road conditions.
-          </td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</dialog>
-<dialog aria-labelledby="notes-slide-model-title" class="evidence-dialog" id="notes-slide-model">
-<div class="dialog-heading">
-<h2 id="notes-slide-model-title">
-<span id="notes-title-slide-model">
-        How a vehicle turns observations into motion
-       </span>
-</h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       Perception and localization estimate a scene from sensors. Prediction retains plausible actions of other road users rather than treating an inferred intention as certain. Planning selects a feasible path and speed profile; control executes and monitors them as new observations arrive. Calibration, timing and uncertainty affect the whole loop. Model development is separate: relevant events are collected, data checked, candidates trained and validated, and approved changes released. Simulation contributes coverage but still needs correspondence with real conditions. Fleet operations need maintenance, monitoring and incident response.
-      </p>
-<p>
-       Cameras contribute image detail for signs, markings and objects; radar supplies range and relative motion, while LiDAR measures geometry and ultrasonic sensors support short-range detection. Satellite and inertial measurements help estimate vehicle state. Lighting, weather, obstructions, calibration, computation and cost affect these contributions. Sensor diversity alone does not prove robustness.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="notes-slide-future-title" class="evidence-dialog" id="notes-slide-future">
-<div class="dialog-heading">
-<h2 id="notes-slide-future-title">
-<span id="notes-title-slide-future">
-        How does an assumed headway change idealized traffic flow?
-       </span>
-</h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       Let p be automated share as a fraction and hAV its assigned headway in seconds. The model averages assigned crossing headways: h̄ = (1 − p)×2.0 + p×hAV. It then computes q = 3600/h̄ vehicles/hour and change = (2.0/h̄ − 1)×100%. At p = 0.5 and hAV = 1.2 s, h̄ = 1.6 s and q = 2,250 vehicles/hour, 25% above the assumed human-only baseline. A larger automated share helps only when its assumed headway is shorter; at 2.0 s there is no arithmetic change, and above 2.0 s flow falls.
-      </p>
-<p>
-       The inputs are illustrative, not measurements or recommendations. Continuous demand, homogeneous assigned headways and a single stream are assumed. Following-pair behavior, stop-and-go dynamics, queues, lane changes, signals, network routing, pedestrian interactions and safety constraints are absent. Stern et al.’s ring-road field experiment and SUMO documentation offer further study of dynamics, distinct from this calculator.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="notes-slide-capacity-title" class="evidence-dialog" id="notes-slide-capacity">
-<div class="dialog-heading">
-<h2 id="notes-slide-capacity-title">
-<span id="notes-title-slide-capacity">
-        How many available shuttles are needed for the departure interval?
-       </span>
-</h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       For cycle time C minutes, N available vehicles and target interval H minutes, ideal interval = C/N and required fleet = ceil(C/H). The available fleet meets the arithmetic target when C/N ≤ H. At the defaults C = 30 min, N = 8 and H = 3 min, the interval is 3.75 min and the required fleet is 10: two more available vehicles, before any reserve allowance. Corresponding theoretical frequency is 60/(C/N) departures/hour; this is 16 at the default fleet and 20 at the target interval.
-      </p>
-<p>
-       Vehicles unavailable for charging, maintenance or faults should not be counted in N; do not also charge the same downtime twice through C. The arithmetic does not schedule individual batteries or vehicles. Reserve fleet, variability in dwell and travel time, staff, stop access, passenger capacity, crowding and disruption recovery determine whether a real service can meet the desired interval. The student’s eight-vehicle/three-minute proposal motivates checking the relationship but supplies no measured 30-minute cycle.
-      </p>
-</div>
-</dialog>
-<dialog aria-labelledby="notes-slide-world-title" class="evidence-dialog" id="notes-slide-world">
-<div class="dialog-heading">
-<h2 id="notes-slide-world-title">
-<span id="notes-title-slide-world">
-        What evidence would justify starting or expanding this service?
-       </span>
-</h2>
-<button aria-label="Close details" data-close-dialog="" type="button">
-       Close
-      </button>
-</div>
-<div class="dialog-content">
-<p>
-       Define the operating domain, expected users, hazards and fallback arrangements. Choose measures for the claim being tested: safety outcomes per exposure, uncomfortable braking, service reliability, wait time, passenger capacity, full costs and accessibility. Compare the results with a suitable baseline and include uncertainty. Assess maintenance, charging, incident support, data retention and loss of connectivity. A signal-priority request remains an input to a constrained traffic-control decision; it does not remove pedestrian conflicts. Company safety materials apply to their stated routes, exposure and methods.
-      </p>
-<p>
-       A market forecast, a large fleet, simulated miles, an incident log or a fluent generated explanation alone does not validate the service.
-      </p>
-<p>
-       Accessibility covers boarding, accessible stops, assistance, emergency communication and recovery, alongside booking. Patrol systems also need a separate evaluation of threat classification, false alarms and human authority to intervene. Environmental claims should account for electricity sources, occupancy, empty repositioning and the trips replaced. A service budget includes monitoring, training, charging, insurance and incident support.
-      </p>
-</div>
-</dialog>
-</main>
-<footer class="site-footer">
-<div class="shell footer-inner">
-<strong>SLOGX</strong>
-<span>
-      Introduction to Smart Logistics · Fall 2025
-     </span>
-<a href="../">
-      2025 lectures
-     </a>
-</div>
-<div data-companion-slot></div></footer>
-</div>
-</body>
-</html>
+</section><div class="turn"><a href="#quiz">Back</a><a class="primary" href="../lecture-07/">Next session <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section>
+    <nav class="adjacent" aria-label="Other sessions"><a href="../lecture-05/"><small>Previous session</small> High-accuracy positioning</a><a href="../lecture-07/"><small>Next session</small> Global trade with Flexport</a></nav></main><script defer src="../../assets/2025-06.js"></script><footer class="wrap"><a href="../">Introduction to Smart Logistics</a>
+<span>Fall 2025</span><a href="https://github.com/zoybug">Zoybug ↗</a></footer></div></body></html>

@@ -1,59 +1,98 @@
-<!DOCTYPE html>
-
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#122740" name="theme-color"/>
-<meta content="Prof. Mingyao Qi's Lecture 02 on smart transportation and distribution: scenarios, technologies, routing algorithms, 33 anonymous student reports, readings, and a decision lab." name="description"/>
-<title>Smart Transportation and Distribution | SLOGX Fall 2026</title>
-<link href="../assets/site.css?v=20261010" rel="stylesheet"/>
-<link href="../assets/lecture-flow.css" rel="stylesheet"/>
-<link href="../assets/v2.css" rel="stylesheet"/>
-<link href="../assets/lecture-02.css" rel="stylesheet"/>
-<script defer="" src="../assets/lecture-flow.js?v=20261010"></script>
-<script defer="" src="../assets/lecture-02.js"></script>
-<script defer="" src="../assets/zoybug-facts.js"></script>
-<script defer="" src="../assets/meerkat-companion.js?v=20261119"></script>
-<link href="../assets/year-archive.css?v=2025-20261003" rel="stylesheet"/>
-<link href="../assets/editorial.css?v=20261010" rel="stylesheet"/><script defer="" src="../assets/editorial.js?v=20261010"></script><link as="font" crossorigin="" href="../assets/fonts/Source-Sans-3-normal-latin.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin="" href="../assets/fonts/Source-Serif-4-normal-latin.woff2" rel="preload" type="font/woff2"/><link href="../assets/meerkat-companion.css?v=20261012-natural-meerkat" rel="stylesheet"/><link href="../assets/course-2026.css" rel="stylesheet"/><script defer="" src="../assets/course-2026.js"></script></head>
-<body class="lecture-page lecture-two edition26 early-reader">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transportation and distribution | SLOGX 2026</title>
+<meta name="description" content="A route has to work for the vehicle and the customer. The class examined how requests, vehicle data and operating constraints change dispatch across delivery and passenger services.">
+<link rel="icon" href="../assets/slogx-switchbox.svg">
+<link rel="stylesheet" href="../assets/course.css">
+<script defer src="../assets/game.js"></script>
+<script defer src="../assets/course.js"></script>
+</head><body data-year="2026">
+<script type="application/json" id="episode-data">{"year":"2026","episodes":[{"title":"The frozen depot","name":"Digital supply chains","key":"2026/01","path":"../lecture-01/","topic":"digital"},{"title":"Stranded at the crossing","name":"Transportation and distribution","key":"2026/02","path":"../lecture-02/","topic":"transport"},{"title":"One last lift","name":"Intelligent warehousing","key":"2026/03","path":"../lecture-03/","topic":"warehouse"},{"title":"Last flight from Bao’an","name":"SF Express in Shenzhen","key":"2026/04","path":"../lecture-04/","topic":"visit"},{"title":"The van that vanished","name":"High-accuracy positioning","key":"2026/05","path":"../lecture-05/","topic":"position"},{"title":"Shadow over the roof","name":"Instant delivery by drone","key":"2026/06","path":"../lecture-06/","topic":"drone"},{"title":"Trapped at the terminal","name":"Container terminal operations","key":"2026/07","path":"../lecture-07/","topic":"terminal"}],"home":"../","switchYear":"../2025/","index":1,"story":{"title":"Stranded at the crossing","intro":"My car is stuck on the closed side of the interchange. I have eight minutes to catch the last ferry.","items":[["car","Nearby car","A courier car is just two minutes away, but the driver needs seven minutes to finish a trip."],["map","Fleet map","Another driver is free now. She can reach me in five minutes. I need to compare when they can actually arrive."],["radio","Dispatch radio","The pickup point closes in eight minutes. Who can get here in time?"]],"actions":["The nearest car","The free driver"],"correct":1,"miss":"Seven minutes plus two is nine. The nearby car would miss the pickup.","end":"Five minutes later, a pair of headlights. The driver who was free reached me with three minutes left.","lesson":"We compared the drivers from the moment we called. Counting the first driver’s unfinished trip changed who could reach us first."},"finding":1,"views":[{"label":"On demand","text":"14 reports focused on platforms that match requests to available couriers or drivers."},{"label":"Fleet routing","text":"Six reports focused on planning routes for parcels or fleets."}],"reports":true}</script>
+<main id="play" tabindex="-1" aria-label="Last Dispatch" hidden></main>
+<div id="journal">
+<a href="#play" class="return-game" hidden>◀ &nbsp; Back to game</a>
 <a class="skip" href="#main">Skip to content</a>
-<header class="edition-head masthead unified-header">
-<div class="ed-shell ed-top"><a aria-label="SLOGX, 2026 course atlas" class="ed-brand" href="../"><img src="../assets/slogx-switchbox.svg" width="32" height="32" alt=""><b>SLOGX</b><span>Course atlas</span></a>
-<div class="ed-tools"><details class="ed-menu"><summary>Sessions</summary><nav aria-label="All 2026 sessions"><a href="../lecture-01/"><span>01</span>Digital supply chains</a><a aria-current="page" href="../lecture-02/"><span>02</span>Transportation and distribution</a><a href="../lecture-03/"><span>03</span>Intelligent warehousing</a><a href="../lecture-04/"><span>04</span>SF Express in Shenzhen</a><a href="../lecture-05/"><span>05</span>High-accuracy positioning</a><a href="../lecture-06/"><span>06</span>Instant delivery by drone</a><a href="../lecture-07/"><span>07</span>Container terminal operations</a></nav></details><nav aria-label="Course year" class="ed-years"><a href="../2025/">2025</a><a aria-current="page" href="../">2026</a></nav></div>
-</div><nav aria-label="On this page" class="ed-sections ed-shell"><a data-section="intro" href="#intro">Overview</a><a data-section="students" href="#students">Student work</a><a data-section="resources" href="#resources">Readings</a><a data-section="quiz" href="#quiz">Quiz</a></nav></header>
-<main class="lecture-main" id="main">
-<section aria-labelledby="lecture-title" class="lecture-section intro-section" id="intro"><div class="shell section-inner">
-<div class="session-lead"><div class="ed-shell lead-grid">
-<div><p class="section-tag">Lecture 02 <span>/</span> <time datetime="2026-09-22">22 September 2026</time></p>
-<h1 id="lecture-title">Smart Transportation and Distribution</h1><p class="lead-copy">A route has to work for the vehicle and the customer. The class examined how requests, vehicle data and operating constraints change dispatch across delivery and passenger services.</p></div>
-<aside aria-label="Lecturer profile" class="faculty"><span class="minor-label">Lecturer</span><a href="https://www.sigs.tsinghua.edu.cn/qmy_en/main.htm">Prof. Mingyao Qi</a><p>Mingyao Qi is a professor at Tsinghua Shenzhen International Graduate School. His research covers modeling, optimization and simulation of logistics systems, including service network design, vehicle routing and logistics robotics.</p></aside></div></div>
-<details class="session-outline ed-shell"><summary>Lecture outline</summary><div aria-label="Lecture 02 outline" class="lecture-roadmap">
-<article><span>01 / SCENARIOS</span><h2>What moves, and for whom?</h2><p>Road, rail, air, water, and intermodal freight; express, instant, humanitarian, and service delivery.</p></article>
-<article><span>02 / TECHNOLOGIES</span><h2>What can the system sense and do?</h2><p>Connected and electric vehicles, drones, automated port equipment, lockers, and the data that connect them.</p></article>
-<article><span>03 / ALGORITHMS</span><h2>Which plan is feasible?</h2><p>Matching, location, routing, scheduling, and route construction under capacity, time, energy, and safety limits.</p></article>
-</div></details>
-</div></section>
-<section aria-label="Student content slideshow" class="lecture-section student-section" id="students">
-<div class="deck-layout">
-<button aria-label="Previous slide" class="deck-edge" data-deck-prev="" type="button"><span>PREVIOUS</span><strong class="deck-neighbor"></strong></button>
-<div class="deck-frame"><div aria-label="Student content slideshow" aria-roledescription="carousel" class="slide-track" id="slide-track" role="region" tabindex="0">
-<article aria-label="Table of contents" aria-roledescription="slide" class="student-slide contents-slide" data-slide="" id="slide-contents" role="group"><div class="slide-content">
-<div class="slide-meta"><span>STUDENT CONTENT / CONTENTS</span><span>LECTURE 02</span></div>
-<p class="contents-kicker">THE CLASS AS A FIELD NOTEBOOK</p><h3>Five lenses on movement.</h3>
-<p class="contents-deck">The class cases bring Prof. Qi's scenarios, technology layers, and routing decisions into focus. Counts describe one primary application per student; examples and callouts are paraphrased and anonymous.</p>
-<div class="slide-toc">
-<button class="slide-toc-row" data-go-slide="1" type="button"><span>01</span><strong>Application atlas</strong><small>Where the 33 reports focused.</small></button>
-<button class="slide-toc-row" data-go-slide="2" type="button"><span>02</span><strong>One operating loop</strong><small>How data reaches a delivery decision.</small></button>
-<button class="slide-toc-row" data-go-slide="3" type="button"><span>03</span><strong>Decisions under constraints</strong><small>Assignment, sequence, path, and feasibility.</small></button>
-<button class="slide-toc-row" data-go-slide="4" type="button"><span>04</span><strong>Benefit or proof?</strong><small>Separate operation, claim, model, and proposal.</small></button>
-<button class="slide-toc-row" data-go-slide="5" type="button"><span>05</span><strong>Different places, different answers</strong><small>Regional constraints and the next decade.</small></button>
-</div><button class="start-slideshow" data-go-slide="1" type="button">Start the slideshow <span>01 / 05</span></button>
-</div></article>
-<article aria-label="1 of 5: Application atlas" aria-roledescription="slide" class="student-slide" data-slide="" id="slide-atlas" role="group"><div class="slide-content">
-<div class="slide-meta"><span>STUDENT CONTENT / 01 OF 05</span><span>LECTURE 02</span></div>
-<div class="slide-intro"><span aria-hidden="true" class="shape shape-bars"></span><h2>Application atlas</h2><p>Each of 33 unique reports is assigned to its main application. Categories are mutually exclusive; 33/33 reports are represented.</p></div>
+<header><div class="wrap top">
+<a class="brand" href="../"><img width="34" height="34" src="../assets/slogx-switchbox.svg" alt="">SLOGX</a>
+<span class="school">Tsinghua SIGS</span><a class="back" href="../#sessions">All sessions</a>
+<nav class="years" aria-label="Course year"><a href="../2025/lecture-02/">2025</a><a href="../lecture-02/" aria-current="page">2026</a></nav>
+</div></header>
+    <main class="wrap lesson" id="main" tabindex="-1" data-session="02">
+    <div class="intro-head"><p class="eyebrow">Fall 2026 <span class="slash">/</span> Lecture 02 <span class="slash">/</span> <time datetime="2026-09-22">22 September</time></p>
+    <h1 id="lecture-title">Smart Transportation and Distribution</h1></div>
+    <div class="steps"><nav aria-label="Session sections"><a href="#intro">Overview</a><a href="#work">Student work</a><a href="#analysis">Synthesis</a><a href="#quiz">Quiz</a><a href="#reading">Sources</a></nav><button data-all hidden aria-pressed="false">Read all</button></div>
+    <div class="present-head" hidden><strong>2026 / Transportation and distribution</strong><button data-exit>Exit slides</button></div>
+    <section class="panel" id="intro" aria-label="Overview" tabindex="-1">
+        <div class="byline" id="overview-title">Taught by <a href="https://www.sigs.tsinghua.edu.cn/qmy_en/main.htm">Prof. Mingyao Qi</a></div>
+    <div class="tour">
+    <div class="illustration"><img class="scene scene-02" src="../assets/lecture-02.webp" alt=""><button class="pin" style="left:79%;top:19%" aria-label="Step 1. Receive a request" hidden>1</button><button class="pin" style="left:38%;top:51%" aria-label="Step 2. Find a courier" hidden>2</button><button class="pin" style="left:81%;top:73%" aria-label="Step 3. Check the promise" hidden>3</button></div>
+    <div class="story"><div aria-live="polite"><div class="beat"><p class="eyebrow">Step 01 / 03</p><h2>Receive a request</h2><p>A shop has an order ready for collection. The customer needs it within a short delivery window.</p></div><div class="beat"><p class="eyebrow">Step 02 / 03</p><h2>Find a courier</h2><p>The nearest courier is finishing another trip. A second courier is farther away but free now.</p></div><div class="beat"><p class="eyebrow">Step 03 / 03</p><h2>Check the promise</h2><p>The clock keeps running while the merchant waits. The dispatcher must choose between the two couriers.</p></div></div>
+    <section class="challenge" data-correct="B">
+    <p class="eyebrow">Your decision</p><h2>The nearest courier is finishing another order. Who should get the job?</h2>
+    <div class="choices" hidden><button data-answer="A" aria-pressed="false"><span>A</span>The closest courier on the map</button><button data-answer="B" aria-pressed="false"><span>B</span>The earliest feasible pickup</button></div>
+    <div role="status"><p class="result" hidden><b></b> Compare time to finish current jobs, reach the merchant and meet the delivery window. Distance alone leaves out existing commitments.</p></div>
+    <noscript><details><summary>One way to decide</summary>The earliest feasible pickup. Compare time to finish current jobs, reach the merchant and meet the delivery window. Distance alone leaves out existing commitments.</details></noscript></section>
+    <div class="story-nav" hidden><button data-prev aria-label="Previous step"><svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></button>
+      <button class="primary" data-forward>Next step <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></button>
+      <a class="primary" href="#work" hidden>Student work <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a>
+    </div></div></div><details class="overview-note"><summary>Session overview</summary><p>A route has to work for the vehicle and the customer. The class examined how requests, vehicle data and operating constraints change dispatch across delivery and passenger services.</p></details><div class="turn"><a class="primary" href="#work">Student work <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section><section class="panel" id="work" aria-label="Student work" tabindex="-1">
+        <div class="insight-deck" data-section="work" role="group" aria-label="Student work · 33 reports">
+      <div class="insight-head"><span>Student work · 33 reports</span><span class="star-count" role="status" hidden></span>
+        <button data-present hidden aria-label="Present slides in full screen" title="Present slides in full screen">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>
+          <span>Present</span>
+        </button>
+      </div>
+      <article class="insight-card" id="work-1" data-kind="work"
+                    aria-labelledby="work-1-title" tabindex="-1">
+          <div class="canvas"><div class="artboard"><img class="scene scene-02" src="../assets/lecture-02.webp" alt=""><button hidden class="view-pin" style="left:36%;top:52%" data-pick="0"
+              aria-pressed="false" aria-label="A. On demand">A</button><button hidden class="view-pin" style="left:23%;top:26%" data-pick="1"
+              aria-pressed="false" aria-label="B. Fleet routing">B</button></div></div>
+          <div class="insight-copy"><p class="eyebrow">Two perspectives</p>
+          <h2 id="work-1-title">What did the class study?</h2><p class="setup">The class chose 33 applications. Each report appears in just one primary group.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>On demand</button><button data-pick="1" aria-pressed="false"><span>B</span>Fleet routing</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Explore both perspectives to earn a star.</p><p data-feedback="0"><strong>On demand.</strong> 14 reports focused on platforms that match requests to available couriers or drivers.</p><p data-feedback="1"><strong>Fleet routing.</strong> Six reports focused on planning routes for parcels or fleets.</p>
+          </div><a class="evidence-link" href="#slide-atlas">Read the source note</a></div>
+        </article><article class="insight-card" id="work-2" data-kind="work"
+                    aria-labelledby="work-2-title" tabindex="-1">
+          <div class="canvas"><div class="artboard"><img class="scene scene-02" src="../assets/lecture-02.webp" alt=""><button hidden class="view-pin" style="left:38%;top:51%" data-pick="0"
+              aria-pressed="false" aria-label="A. The van">A</button><button hidden class="view-pin" style="left:83%;top:72%" data-pick="1"
+              aria-pressed="false" aria-label="B. The customer">B</button></div></div>
+          <div class="insight-copy"><p class="eyebrow">Two perspectives</p>
+          <h2 id="work-2-title">Who covers the last stretch?</h2><p class="setup">The cases exposed a trade-off between a vehicle’s route and the customer’s walk.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>The van</button><button data-pick="1" aria-pressed="false"><span>B</span>The customer</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Explore both perspectives to earn a star.</p><p data-feedback="0"><strong>The van.</strong> A shared locker can turn several doorstep deliveries into one vehicle stop.</p><p data-feedback="1"><strong>The customer.</strong> Someone still has to collect each parcel. Distance and access shape the convenience of the locker.</p>
+          </div><a class="evidence-link" href="#slide-atlas">Read the source note</a></div>
+        </article><article class="insight-card" id="work-3" data-kind="work"
+                    aria-labelledby="work-3-title" tabindex="-1">
+          <div class="canvas"><div class="artboard"><img class="scene scene-02" src="../assets/lecture-02.webp" alt=""><button hidden class="view-pin" style="left:23%;top:24%" data-pick="0"
+              aria-pressed="false" aria-label="A. A model">A</button><button hidden class="view-pin" style="left:82%;top:68%" data-pick="1"
+              aria-pressed="false" aria-label="B. A deployment">B</button></div></div>
+          <div class="insight-copy"><p class="eyebrow">Two perspectives</p>
+          <h2 id="work-3-title">How strong is the claim?</h2><p class="setup">The class cases contained different kinds of evidence for an improvement.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>A model</button><button data-pick="1" aria-pressed="false"><span>B</span>A deployment</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Explore both perspectives to earn a star.</p><p data-feedback="0"><strong>A model.</strong> An experiment can show a gain under its assumptions. The result depends on the scenario tested.</p><p data-feedback="1"><strong>A deployment.</strong> An observed service can show what happened in a particular place over a defined period.</p>
+          </div><a class="evidence-link" href="#slide-evidence">Read the source note</a></div>
+        </article>
+      <div class="slide-controls" hidden>
+        <button data-back aria-label="Previous insight"><span aria-hidden="true">←</span> Previous</button>
+        <div class="jump" role="group" aria-label="Choose an insight"><button data-jump="0" aria-label="Insight 1. What did the class study?"
+                      aria-controls="work-1">01</button><button data-jump="1" aria-label="Insight 2. Who covers the last stretch?"
+                      aria-controls="work-2">02</button><button data-jump="2" aria-label="Insight 3. How strong is the claim?"
+                      aria-controls="work-3">03</button></div>
+        <button class="primary" data-advance>Next insight <span aria-hidden="true">→</span></button>
+        <a class="primary" href="#analysis" hidden>Synthesis <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+        <details class="library"><summary>Assignment and full notes</summary><p class="eyebrow">Assignment 02</p><p class="prompt">Introduce one smart transportation application in a two-page report.</p>
+    <h2>What students said</h2>
+    <p class="deck">On-demand platforms accounted for 14 of the 33 reports. Other cases included parcel lockers, drones and fleet routing. A locker may save the van a stop while adding a walk for the customer.</p><p class="source">33 reports, paraphrased</p>
+    <div id="students"><h2 id="slide-contents">Detailed notes</h2><details id="slide-atlas" class="chapter"><summary>Application atlas</summary><div class="slide-content">
+<div class="slide-intro"><span aria-hidden="true" class="shape shape-bars"></span><p>Each of 33 reports is grouped by its main application. Each report appears once.</p></div>
 <div class="atlas-layout"><div aria-label="Of 33 reports: 14 on-demand platforms, 6 parcel or fleet routing, 5 aerial delivery, 3 autonomous ground, 3 other coordination networks, and 2 parcel lockers." class="atlas-bars" role="img">
 <div class="atlas-row"><span>On-demand platforms</span><div class="atlas-track"><i style="width:100%"></i></div><strong>14/33</strong></div>
 <div class="atlas-row"><span>Parcel + fleet routing</span><div class="atlas-track"><i style="width:42.86%"></i></div><strong>6/33</strong></div>
@@ -62,45 +101,108 @@
 <div class="atlas-row"><span>Other networks</span><div class="atlas-track"><i style="width:21.43%"></i></div><strong>3/33</strong></div>
 <div class="atlas-row"><span>Parcel lockers</span><div class="atlas-track"><i style="width:14.29%"></i></div><strong>2/33</strong></div>
 </div><aside class="atlas-note"><span class="smallcaps">WHY THE SPREAD MATTERS</span><h3>“Last mile” is not one problem.</h3><p>A meal platform weighs freshness and courier workload. A medical drone weighs urgency, weather, and payload. A locker network weighs van efficiency against the customer's walk. A port moves information as well as containers.</p><p class="minor">Operating contexts discussed include Indonesia, Vietnam, China, Rwanda, Mexico, Morocco, Chile, Brazil, Russia, the US, and the UK. These are case locations, not student origins.</p></aside></div>
-</div></article>
-<article aria-label="2 of 5: One operating loop" aria-roledescription="slide" class="student-slide" data-slide="" id="slide-loop" role="group"><div class="slide-content">
-<div class="slide-meta"><span>STUDENT CONTENT / 02 OF 05</span><span>LECTURE 02</span></div>
-<div class="slide-intro"><span aria-hidden="true" class="shape shape-orbit"></span><h2>One operating loop</h2><p>Use the same six questions to understand very different transportation systems.</p></div>
+</div></details><details id="slide-evidence" class="chapter"><summary>Benefit or proof?</summary><div class="slide-content">
+<div class="slide-intro"><span aria-hidden="true" class="shape shape-grid"></span><p>The class found plausible advantages. The evidence label tells us how firmly to state them.</p></div>
+<div class="proof-grid"><article><span>A / DEMONSTRATED</span><h3>Observed operation</h3><p>A dated deployment with a defined unit: trips, delivery time, route miles, or a documented process.</p></article><article><span>B / COMPANY CLAIM</span><h3>Reported benefit</h3><p>A supplier or operator reports an effect. Record whose claim it is and the comparison baseline.</p></article><article><span>C / MODELLED</span><h3>Study result</h3><p>A simulation or experiment suggests a gain under stated assumptions. Do not call it a live service result.</p></article><article><span>D / PROPOSED</span><h3>Future design</h3><p>A useful idea—such as joint charging and dispatch—can be analyzed without saying it is already deployed.</p></article></div>
+<div class="proof-note"><strong>Scope changes meaning.</strong><span>Wing's million-plus figure is cumulative commercial deliveries, not deliveries per year. Grab's company revenue is not a dispatch-effect measure. Zipline's reported 51% finding concerns in-hospital deaths due to postpartum hemorrhage, not all maternal deaths.</span></div>
+<p class="decision-source">Check the underlying <a href="https://wing.com/news/wing-and-walmart-seven-new-markets-drone-delivery" rel="noopener noreferrer" target="_blank">Wing update</a>, <a href="https://www.grab.com/sg/press/others/grab-reports-record-second-quarter-2026-results-raises-full-year-guidance-and-announces-750-million-share-repurchase-program/" rel="noopener noreferrer" target="_blank">Grab results</a>, and <a href="https://www.zipline.com/newsroom/celebrating-dr-sabin-nsanzimana-a-2025-time100-next-leader-transforming-rwanda-s-health-system" rel="noopener noreferrer" target="_blank">Zipline's study summary</a>.</p>
+</div></details></div></details><div class="turn"><a href="#intro">Back</a><a class="primary" href="#analysis">Synthesis <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section><section class="panel" id="analysis" aria-label="Synthesis" tabindex="-1">
+        <div class="insight-deck" data-section="analysis" role="group" aria-label="Teaching perspective">
+      <div class="insight-head"><span>Teaching perspective</span><span class="star-count" role="status" hidden></span>
+        <button data-present hidden aria-label="Present slides in full screen" title="Present slides in full screen">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>
+          <span>Present</span>
+        </button>
+      </div>
+      <article class="insight-card" id="analysis-1" data-kind="path"
+                    aria-labelledby="analysis-1-title" tabindex="-1">
+          <div class="canvas"><div class="branches">
+        <div class="origin">A new request</div>
+        <svg aria-hidden="true" viewBox="0 0 300 56" preserveAspectRatio="none">
+          <path data-branch="0" d="M150 0V10 Q150 24 136 24H85Q71 24 71 38V56"/>
+          <path data-branch="1" d="M150 0V10 Q150 24 164 24H215Q229 24 229 38V56"/>
+        </svg><div class="fork"><div class="branch" data-branch="0">
+          <span>Check location</span><b>Travel time</b></div><div class="branch" data-branch="1">
+          <span>Check commitments</span><b>Release time</b></div></div></div></div>
+          <div class="insight-copy"><p class="eyebrow">Trace the connection</p>
+          <h2 id="analysis-1-title">Which courier is available?</h2><p class="setup">Reports on platforms led us to separate where a courier is from when they can start a job.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>Check location</button><button data-pick="1" aria-pressed="false"><span>B</span>Check commitments</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Follow both paths to earn a star.</p><p data-feedback="0"><strong>Check location.</strong> A nearby driver may have a short trip to the merchant once free.</p><p data-feedback="1"><strong>Check commitments.</strong> The dispatcher also needs to know when the courier can leave the current delivery.</p>
+          </div></div>
+        </article><article class="insight-card" id="analysis-2" data-kind="trial"
+                    aria-labelledby="analysis-2-title" tabindex="-1">
+          <div class="canvas"><div class="experiment"><h3>minutes to pickup</h3><div class="measure" data-branch="0">
+          <div><span>Nearby courier</span><b>9</b></div>
+          <div class="track"><span style="--width:100.00%"></span></div></div><div class="measure" data-branch="1">
+          <div><span>Free courier</span><b>5</b></div>
+          <div class="track"><span style="--width:55.56%"></span></div></div></div></div>
+          <div class="insight-copy"><p class="eyebrow">Illustrative example</p>
+          <h2 id="analysis-2-title">Change the assignment</h2><p class="setup">The merchant is ready now. Add the time left on the current job to the journey to the shop.</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>Nearby courier</button><button data-pick="1" aria-pressed="false"><span>B</span>Free courier</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Try both scenarios to earn a star.</p><p data-feedback="0"><strong>Nearby courier.</strong> Seven minutes on the current job plus two minutes of travel make nine.</p><p data-feedback="1"><strong>Free courier.</strong> The other courier can travel immediately. The longer drive still gives an earlier pickup.</p>
+          </div></div>
+        </article><article class="insight-card" id="analysis-3" data-kind="verdict" data-solution="0"
+                    aria-labelledby="analysis-3-title" tabindex="-1">
+          <div class="canvas"><div class="artboard"><img class="scene scene-02" src="../assets/lecture-02.webp" alt=""></div>
+       <div class="verdict-tag" aria-hidden="true" hidden></div></div>
+          <div class="insight-copy"><p class="eyebrow">Test the conclusion</p>
+          <h2 id="analysis-3-title">What did the comparison show?</h2><p class="setup">The second courier reaches one shop four minutes earlier in this example. Which conclusion follows?</p>
+          <div class="explore" hidden><button data-pick="0" aria-pressed="false"><span>A</span>Earlier in this case</button><button data-pick="1" aria-pressed="false"><span>B</span>Always choose a free driver</button></div>
+          <div class="consequence" aria-live="polite" aria-atomic="true">
+            <p class="hint" hidden>Choose the stronger conclusion to earn a star.</p><p data-feedback="0"><strong>Supported — Earlier in this case.</strong> The result depends on the two travel times and the first courier’s commitment.</p><p data-feedback="1"><strong>Look again — Always choose a free driver.</strong> A free driver might be much farther away. Compare both pickup times for each request.</p>
+          </div></div>
+        </article>
+      <div class="slide-controls" hidden>
+        <button data-back aria-label="Previous insight"><span aria-hidden="true">←</span> Previous</button>
+        <div class="jump" role="group" aria-label="Choose an insight"><button data-jump="0" aria-label="Insight 1. Which courier is available?"
+                      aria-controls="analysis-1">01</button><button data-jump="1" aria-label="Insight 2. Change the assignment"
+                      aria-controls="analysis-2">02</button><button data-jump="2" aria-label="Insight 3. What did the comparison show?"
+                      aria-controls="analysis-3">03</button></div>
+        <button class="primary" data-advance>Next insight <span aria-hidden="true">→</span></button>
+        <a class="primary" href="#quiz" hidden>Quiz <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+        <details class="library"><summary>Reasoning and further examples</summary><p class="eyebrow">Teaching perspective</p><h2>How we read the evidence</h2>
+    <p class="deck">We assigned one main application to each report, then compared the decisions and constraints in each service. We separated measured outcomes from benefits a proposed system might deliver.</p><aside class="counter"><a href="../2025/lecture-02/#work">Compare 2025 / Lecture 02 <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a><p>The reports paired route planning with practical limits such as charging, passenger transfers and the point where a truck meets a drone.</p></aside><details id="slide-loop" class="chapter"><summary>One operating loop</summary><div class="slide-content">
+<div class="slide-intro"><span aria-hidden="true" class="shape shape-orbit"></span><p>Use the same six questions to understand very different transportation systems.</p></div>
 <ol aria-label="Operating decision loop" class="loop-strip"><li><b>01 · Request</b><span>What must move?</span></li><li><b>02 · Sense</b><span>Where, when, how much?</span></li><li><b>03 · Check</b><span>What is feasible?</span></li><li><b>04 · Choose</b><span>Who, when, which route?</span></li><li><b>05 · Execute</b><span>Deliver and confirm.</span></li><li><b>06 · Learn</b><span>Compare plan with outcome.</span></li></ol>
 <p class="slide-subline">SELECT AN APPLICATION TO SEE WHICH DATA AND HAND-OFFS CHANGE</p>
 <div aria-label="Application examples" class="system-tabs" id="system-tabs" role="group"></div>
 <div aria-live="polite" class="system-detail" id="system-detail"></div>
 <div class="lecture-bridge"><span>FROM PROF. QI'S LECTURE / A SYSTEM, NOT A TOOL LIST</span><p><b>Physical layer:</b> EVs, UAVs, port AGVs, lockers. <b>Signal layer:</b> GPS, RFID, IoT, vehicle trajectories, and port data. <b>Decision layer:</b> prediction, matching, location, routing, and scheduling. The data must change an operational choice.</p></div>
 <p class="editorial-note">Student reports supplied the operating questions. The lecture's technology framework explains how those questions become decisions; case-specific capabilities are linked in the reading room.</p>
-</div></article>
-<article aria-label="3 of 5: Decisions under constraints" aria-roledescription="slide" class="student-slide" data-slide="" id="slide-decisions" role="group"><div class="slide-content">
-<div class="slide-meta"><span>STUDENT CONTENT / 03 OF 05</span><span>LECTURE 02</span></div>
-<div class="slide-intro"><span aria-hidden="true" class="shape shape-triangle"></span><h2>Decisions under constraints</h2><p>“Find the nearest” is a starting rule. It does not yet solve the whole delivery problem.</p></div>
+</div></details>
+<details id="slide-decisions" class="chapter"><summary>Decisions under constraints</summary><div class="slide-content">
+<div class="slide-intro"><span aria-hidden="true" class="shape shape-triangle"></span><p>“Find the nearest” is a starting rule. It does not yet solve the whole delivery problem.</p></div>
 <div class="decision-grid"><article><span>01 / ASSIGN</span><h3>Who should serve it?</h3><p>Compare availability, pickup ETA, payload, battery, and existing work.</p></article><article><span>02 / SEQUENCE</span><h3>In what order?</h3><p>Group stops without missing promised windows or overloading a partner.</p></article><article><span>03 / PATH</span><h3>How to travel?</h3><p>Choose a road or air route that obeys access, traffic, and safety limits.</p></article></div>
 <div aria-labelledby="scenario-title" class="scenario"><div><span class="smallcaps">TRY A NETWORK DECISION</span><h3 id="scenario-title">A hot meal is ready. Which courier gets it?</h3><p>Courier A is geographically closer but already has a stop that risks the meal's delivery window. Courier B is slightly farther away and available for an on-time pickup. The map distance alone is not enough.</p></div><div class="scenario-actions"><button data-scenario="near" type="button">Choose A · nearest</button><button data-scenario="feasible" type="button">Choose B · feasible ETA</button><p aria-live="polite" id="scenario-feedback">Choose an option to see the trade-off.</p></div></div>
 <div aria-label="Route planning methods from the lecture" class="method-strip"><span>PROF. QI'S ROUTING TOOLKIT</span><div><b>Construct</b><p>Nearest neighbor or Clarke-Wright savings builds a starting route.</p></div><div><b>Improve</b><p>2-opt tests whether swapping route edges reduces travel while preserving constraints.</p></div><div><b>Validate</b><p>Capacity, time windows, energy, and safety decide whether a shorter route can actually run.</p></div></div>
 <p class="decision-source">The class raised this distinction in ride-hailing, courier batching, electric vehicles, drone stations, and UPS stop sequencing. See <a href="https://www.grab.com/inside-grab/stories/matching-driver-partners-and-riders-allocation/" rel="noopener noreferrer" target="_blank">Grab's allocation explanation</a> and <a href="https://about.ups.com/us/en/newsroom/press-releases/innovation-driven/ups-deploys-purpose-built-navigation-for-ups-service-personnel.html" rel="noopener noreferrer" target="_blank">UPS on ORION versus UPSNav</a>.</p>
-</div></article>
-<article aria-label="4 of 5: Benefit or proof" aria-roledescription="slide" class="student-slide" data-slide="" id="slide-evidence" role="group"><div class="slide-content">
-<div class="slide-meta"><span>STUDENT CONTENT / 04 OF 05</span><span>LECTURE 02</span></div>
-<div class="slide-intro"><span aria-hidden="true" class="shape shape-grid"></span><h2>Benefit or proof?</h2><p>The class found plausible advantages. The evidence label tells us how firmly to state them.</p></div>
-<div class="proof-grid"><article><span>A / DEMONSTRATED</span><h3>Observed operation</h3><p>A dated deployment with a defined unit: trips, delivery time, route miles, or a documented process.</p></article><article><span>B / COMPANY CLAIM</span><h3>Reported benefit</h3><p>A supplier or operator reports an effect. Record whose claim it is and the comparison baseline.</p></article><article><span>C / MODELLED</span><h3>Study result</h3><p>A simulation or experiment suggests a gain under stated assumptions. Do not call it a live service result.</p></article><article><span>D / PROPOSED</span><h3>Future design</h3><p>A useful idea—such as joint charging and dispatch—can be analyzed without saying it is already deployed.</p></article></div>
-<div class="proof-note"><strong>Scope changes meaning.</strong><span>Wing's million-plus figure is cumulative commercial deliveries, not deliveries per year. Grab's company revenue is not a dispatch-effect measure. Zipline's reported 51% finding concerns in-hospital deaths due to postpartum hemorrhage, not all maternal deaths.</span></div>
-<p class="decision-source">Check the underlying <a href="https://wing.com/news/wing-and-walmart-seven-new-markets-drone-delivery" rel="noopener noreferrer" target="_blank">Wing update</a>, <a href="https://www.grab.com/sg/press/others/grab-reports-record-second-quarter-2026-results-raises-full-year-guidance-and-announces-750-million-share-repurchase-program/" rel="noopener noreferrer" target="_blank">Grab results</a>, and <a href="https://www.zipline.com/newsroom/celebrating-dr-sabin-nsanzimana-a-2025-time100-next-leader-transforming-rwanda-s-health-system" rel="noopener noreferrer" target="_blank">Zipline's study summary</a>.</p>
-</div></article>
-<article aria-label="5 of 5: Different places, different answers" aria-roledescription="slide" class="student-slide" data-slide="" id="slide-regions" role="group"><div class="slide-content">
-<div class="slide-meta"><span>STUDENT CONTENT / 05 OF 05</span><span>LECTURE 02</span></div>
-<div class="slide-intro"><span aria-hidden="true" class="shape shape-circle"></span><h2>Different places, different answers</h2><p>Optimization works inside local roads, rules, partners, and human needs.</p></div>
+</div></details>
+<details id="slide-regions" class="chapter"><summary>Different places, different answers</summary><div class="slide-content">
+<div class="slide-intro"><p>Optimization works inside local roads, rules, partners, and human needs.</p></div>
 <div class="region-grid"><article><span>VIETNAM · URBAN DELIVERY</span><h3>Small streets, shared fleets</h3><p>Reports explored alley-level maps, motorbike batching, EV charging, and whether the assignment is fair to the courier.</p></article><article><span>RWANDA · MEDICAL ACCESS</span><h3>Urgency changes the objective</h3><p>The fastest feasible blood delivery may matter more than minimizing vehicle kilometers.</p></article><article><span>MEXICO · FREIGHT SAFETY</span><h3>Route and safety data differ</h3><p>Telematics can support visibility while cameras help investigate incidents; each needs its own outcome measure.</p></article><article><span>MOROCCO · PORT COMMUNITY</span><h3>Partners share the clock</h3><p>Vessel arrival, documents, berth, yard, and gate plans depend on information crossing organizations.</p></article></div>
 <div class="future-line"><span class="smallcaps">THE NEXT 5–10 YEARS / STUDENT OUTLOOK</span><p>Students proposed more predictive dispatch, mixed human and autonomous fleets, and tighter air-ground or port coordination. The strongest shared condition is trustworthy data joined to feasible decisions, with safety and worker impacts measured alongside speed.</p></div>
 <p class="slide-subline">ANONYMOUS CLASS INSIGHT · PARAPHRASED</p><blockquote class="student-callout">A route with a believable arrival promise can be better than a nominally faster route that repeatedly misses it.</blockquote>
-</div></article>
-</div></div>
-<button aria-label="Next slide" class="deck-edge" data-deck-next="" type="button"><span>NEXT</span><strong class="deck-neighbor"></strong></button>
-</div>
-<nav aria-label="Slideshow controls" class="deck-mobile-nav"><button data-deck-prev="" type="button">Previous</button><span id="deck-mobile-position">Contents</span><button data-deck-next="" type="button">Next</button></nav>
-</section><div class="ed-shell compare-early"><a class="other-year" href="../2025/lecture-02/#students">Read the 2025 class on transportation and distribution</a></div>
-<section aria-labelledby="resources-title" class="lecture-section resources-section" id="resources"><div class="shell section-inner"><section aria-labelledby="resources-title" class="main-feature reading-feature">
+</div></details></details><div class="turn"><a href="#work">Back</a><a class="primary" href="#quiz">Quiz <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section><section class="panel" id="quiz" aria-label="Quiz" tabindex="-1">
+        <h2 id="quiz-title">Test your reasoning</h2>
+    <p id="quiz-status" role="status">12 practice questions</p><div class="question" data-key="1"><fieldset><legend>A food order is ready. The closest courier is finishing a delivery that may miss the new order&#x27;s window. What should dispatch compare first?</legend><label><input type="radio" name="q0" value="0"><span>Straight-line distance only</span></label><label><input type="radio" name="q0" value="1"><span>Feasible pickup ETA and existing commitments</span></label><label><input type="radio" name="q0" value="2"><span>Which courier has the longest name</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Feasible pickup ETA and existing commitments</b></p><p>Assignment must account for what the courier can actually do next. A farther available courier can reach pickup and drop-off on time.</p><a href="https://www.grab.com/inside-grab/stories/matching-driver-partners-and-riders-allocation/">Grab on allocation</a></details></div><div class="question" data-key="1"><fieldset><legend>A clinic needs blood urgently, but wind exceeds the drone&#x27;s safe operating limit. Which plan is feasible?</legend><label><input type="radio" name="q1" value="0"><span>Fly the shortest route anyway</span></label><label><input type="radio" name="q1" value="1"><span>Delay or use an approved ground alternative</span></label><label><input type="radio" name="q1" value="2"><span>Ignore the weather because the payload is small</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Delay or use an approved ground alternative</b></p><p>Safety, airspace, payload, and range are feasibility gates. Optimization selects among permitted options; it cannot waive a safety limit.</p><a href="https://www.faa.gov/documentlibrary/media/advisory_circular/ac_107-2.pdf">FAA on UAS weather and operating limits</a></details></div><div class="question" data-key="1"><fieldset><legend>A locker assignment saves a van stop but sends a customer far beyond the promised walking distance. What should the planner do?</legend><label><input type="radio" name="q2" value="0"><span>Use it because van mileage is the only goal</span></label><label><input type="radio" name="q2" value="1"><span>Treat walking distance as a constraint and compare another locker or home delivery</span></label><label><input type="radio" name="q2" value="2"><span>Assume every locker has an empty compartment</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Treat walking distance as a constraint and compare another locker or home delivery</b></p><p>The final hand-off is part of the service. A route is not successful if the compartment is unavailable or customer access is impractical.</p><a href="https://www.blue.cl/lockers-puntos/encuentra-tu-punto">Blue Express pickup network</a></details></div><div class="question" data-key="0"><fieldset><legend>A parcel driver has 80 stops. Which decision belongs to stop sequencing rather than turn-by-turn navigation?</legend><label><input type="radio" name="q3" value="0"><span>Which customer to visit next under pickup deadlines</span></label><label><input type="radio" name="q3" value="1"><span>Which side of a building has the loading dock</span></label><label><input type="radio" name="q3" value="2"><span>Where the next road turns left</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Which customer to visit next under pickup deadlines</b></p><p>The stop sequence chooses visit order; navigation guides the driver along roads to each chosen stop. UPS describes ORION and UPSNav as distinct parts.</p><a href="https://about.ups.com/us/en/newsroom/press-releases/innovation-driven/ups-deploys-purpose-built-navigation-for-ups-service-personnel.html">UPS on ORION and UPSNav</a></details></div><div class="question" data-key="1"><fieldset><legend>A fleet case reports fewer camera-recorded incidents and better delivery-time productivity. How should a report present these?</legend><label><input type="radio" name="q4" value="0"><span>As one combined routing improvement</span></label><label><input type="radio" name="q4" value="1"><span>As two distinct measures with their own sources and baselines</span></label><label><input type="radio" name="q4" value="2"><span>As proof that all roads became safer</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>As two distinct measures with their own sources and baselines</b></p><p>Safety and delivery productivity are different outcomes. The Potosinos case has separate safety and last-mile measures; the causal scope must remain clear.</p><a href="https://www.samsara.com/mx/customers/potosinos-ultima-milla">Samsara on Potosinos operations</a></details></div><div class="question" data-key="1"><fieldset><legend>A drone operator says it has completed more than a million commercial deliveries. What can you conclude without another time series?</legend><label><input type="radio" name="q5" value="0"><span>It made a million deliveries in the past year</span></label><label><input type="radio" name="q5" value="1"><span>It passed a cumulative milestone</span></label><label><input type="radio" name="q5" value="2"><span>Each partner store made a million deliveries</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>It passed a cumulative milestone</b></p><p>A cumulative total is not an annual rate. Wing&#x27;s June 2026 wording reports completed commercial deliveries to date.</p><a href="https://wing.com/news/wing-and-walmart-seven-new-markets-drone-delivery">Wing + Walmart expansion</a></details></div><div class="question" data-key="1"><fieldset><legend>A port handles more containers after both software changes and a terminal expansion. What is the justified statement?</legend><label><input type="radio" name="q6" value="0"><span>The software caused the entire increase</span></label><label><input type="radio" name="q6" value="1"><span>Throughput rose; isolate capacity and other changes before claiming software impact</span></label><label><input type="radio" name="q6" value="2"><span>The expansion could not affect throughput</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Throughput rose; isolate capacity and other changes before claiming software impact</b></p><p>The port authority connects 2025 growth partly to an expanded terminal. A software effect needs its own counterfactual or operational measure.</p><a href="https://www.tangermed.ma/wp-content/uploads/press-releases/2026/CP-TMPA-PORT-ACTIVITY-REPORT-IN-2025.pdf">Tanger Med 2025 activity</a></details></div><div class="question" data-key="1"><fieldset><legend>An EV taxi is near a passenger but lacks enough charge for the trip plus a safe reserve. What should the assignment rule do?</legend><label><input type="radio" name="q7" value="0"><span>Assign it because pickup distance is lowest</span></label><label><input type="radio" name="q7" value="1"><span>Check another vehicle or charging plan before assignment</span></label><label><input type="radio" name="q7" value="2"><span>Remove battery status from the data</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Check another vehicle or charging plan before assignment</b></p><p>The nearest vehicle is infeasible if it cannot complete the trip safely. A proposed battery-aware rule should also account for pickup time and charger availability.</p><a href="https://arxiv.org/abs/2302.12650">Research on EV dispatch and charging</a></details></div><div class="question" data-key="1"><fieldset><legend>A nearest-neighbor route is short but reaches a customer after its promised window. What is the next useful step?</legend><label><input type="radio" name="q8" value="0"><span>Keep the route because distance is the only objective</span></label><label><input type="radio" name="q8" value="1"><span>Rebuild or improve the stop order while enforcing time windows</span></label><label><input type="radio" name="q8" value="2"><span>Remove the late customer from the data</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Rebuild or improve the stop order while enforcing time windows</b></p><p>Nearest neighbor constructs a starting route. A usable vehicle-routing plan must also satisfy arrival windows and other constraints.</p><a href="https://developers.google.com/optimization/routing/vrptw">OR-Tools on vehicle routing with time windows</a></details></div><div class="question" data-key="1"><fieldset><legend>A savings heuristic proposes joining two depot routes into one shorter tour. What must be checked before accepting the merge?</legend><label><input type="radio" name="q9" value="0"><span>Only whether the road line looks shorter</span></label><label><input type="radio" name="q9" value="1"><span>Vehicle capacity and service time feasibility</span></label><label><input type="radio" name="q9" value="2"><span>Whether both customers have the same name</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Vehicle capacity and service time feasibility</b></p><p>Clarke-Wright savings estimates a distance gain from joining routes, but the combined load and schedule still have to fit.</p><a href="https://epubs.siam.org/doi/10.1137/1.9781611973594">SIAM vehicle-routing reference</a></details></div><div class="question" data-key="1"><fieldset><legend>An electric freight truck can reach every stop only if it charges en route. Which variables should be planned together?</legend><label><input type="radio" name="q10" value="0"><span>Road distance alone</span></label><label><input type="radio" name="q10" value="1"><span>Stop order, charging location and duration, and delivery deadlines</span></label><label><input type="radio" name="q10" value="2"><span>The truck&#x27;s paint color and fleet logo</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Stop order, charging location and duration, and delivery deadlines</b></p><p>Charging changes both available energy and arrival time. Prof. Qi&#x27;s cited truck study models travel, charging, and tardiness in one scheduling problem.</p><a href="https://arxiv.org/abs/2302.00240">Joint routing and charging study</a></details></div><div class="question" data-key="1"><fieldset><legend>A truck carries drones to serve dispersed customers with due times. What makes the combined plan harder than separate shortest paths?</legend><label><input type="radio" name="q11" value="0"><span>The truck and drones can ignore each other&#x27;s schedules</span></label><label><input type="radio" name="q11" value="1"><span>Launch, service, and reunion timing must fit each vehicle&#x27;s capacity and customer due times</span></label><label><input type="radio" name="q11" value="2"><span>Each drone can carry unlimited parcels</span></label></fieldset>
+        <details><summary>Answer and reasoning</summary><p><b>Launch, service, and reunion timing must fit each vehicle&#x27;s capacity and customer due times</b></p><p>The truck and drones share a schedule. A route is feasible only when the vehicles can coordinate service and hand-offs within their operating limits.</p><a href="https://ira.lib.polyu.edu.hk/handle/10397/107810">Truck-and-drone cooperative delivery research</a></details></div>
+    <div class="quiz-actions" hidden><button class="primary" data-check disabled>Check answer</button><button class="primary" data-next hidden>Next question</button><button data-reset>Restart</button></div><div class="turn"><a href="#analysis">Back</a><a class="primary" href="#reading">Sources <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section><section class="panel" id="reading" aria-label="Sources" tabindex="-1">
+        <section aria-labelledby="resources-title" class="lecture-section resources-section" id="resources"><div class="shell section-inner"><section aria-labelledby="resources-title" class="main-feature reading-feature">
 <div class="section-heading"><h2 id="resources-title">Reading room</h2><p class="intro">Start with the course's route-planning prewatch and Prof. Qi's research themes, then test the class's case claims against primary sources. For each example, ask whether it describes a deployed service, a model, or a proposed design.</p></div>
 <div class="resource-grid">
 <div class="resource-group"><div class="resource-group-head"><span>A / ROUTING</span><h3>Who goes, and which way?</h3></div>
@@ -129,13 +231,11 @@
 </div>
 </div>
 </section></div></section>
-<section aria-labelledby="quiz-title" class="lecture-section quiz-section" id="quiz"><div class="shell section-inner"><section aria-labelledby="quiz-title" class="main-feature quiz-feature">
-<div class="section-heading"><h2 id="quiz-title">Decision lab</h2><p class="intro">Twelve short scenarios join the class findings with Prof. Qi's routing toolkit. Choose a feasible plan, read the explanation, and test what the evidence can actually support.</p></div>
-<div class="quiz-board"><div class="quiz-side"><div aria-hidden="true" class="big">12</div><h3>Think like a dispatcher</h3><p>Three rounds: design the trip, test the claim, and apply the lecture's methods.</p><div class="quiz-rounds">ROUND 01 / DESIGN THE TRIP<br/>ROUND 02 / TEST THE CLAIM<br/>ROUND 03 / APPLY THE METHOD</div><button class="next-button" hidden="" id="quiz-restart" type="button">Restart challenge ↺</button></div>
-<div class="quiz-main"><div class="quiz-head"><span class="quiz-status" id="quiz-status"></span><span aria-hidden="true" class="quiz-track"><i id="quiz-progress"></i></span></div><div class="quiz-topic" id="quiz-topic"></div><div class="question" id="quiz-question"></div><div class="choices" id="quiz-choices"></div><div aria-live="polite" class="feedback" id="quiz-feedback"></div><button class="next-button" disabled="" id="quiz-next" type="button">Next question →</button></div>
-</div>
-</section></div></section>
-</main>
-<nav aria-label="Adjacent sessions" class="session-turn ed-shell"><a href="../lecture-01/"><small>Previous session</small>Digital supply chains</a><a href="../lecture-03/"><small>Next session</small>Intelligent warehousing</a></nav><footer class="edition-footer"><div class="ed-shell"><span><b>SLOGX</b> / Fall 2026</span><a href="../#sessions">Course sessions</a><div data-companion-slot=""></div></div></footer>
-</body>
-</html>
+<aside aria-label="Lecturer profile" class="faculty"><span class="minor-label">Lecturer</span><a href="https://www.sigs.tsinghua.edu.cn/qmy_en/main.htm">Prof. Mingyao Qi</a><p>Mingyao Qi is a professor at Tsinghua Shenzhen International Graduate School. His research covers modeling, optimization and simulation of logistics systems, including service network design, vehicle routing and logistics robotics.</p></aside>
+<details class="session-outline ed-shell"><summary>Lecture outline</summary><div aria-label="Lecture 02 outline" class="lecture-roadmap">
+<article><span>01 / SCENARIOS</span><h2>What moves, and for whom?</h2><p>Road, rail, air, water, and intermodal freight; express, instant, humanitarian, and service delivery.</p></article>
+<article><span>02 / TECHNOLOGIES</span><h2>What can the system sense and do?</h2><p>Connected and electric vehicles, drones, automated port equipment, lockers, and the data that connect them.</p></article>
+<article><span>03 / ALGORITHMS</span><h2>Which plan is feasible?</h2><p>Matching, location, routing, scheduling, and route construction under capacity, time, energy, and safety limits.</p></article>
+</div></details><div class="turn"><a href="#quiz">Back</a><a class="primary" href="../lecture-03/">Next session <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 9h18m-7-7 7 7-7 7"/></svg></a></div></section>
+    <nav class="adjacent" aria-label="Other sessions"><a href="../lecture-01/"><small>Previous session</small> Digital supply chains</a><a href="../lecture-03/"><small>Next session</small> Intelligent warehousing</a></nav></main><script defer src="../assets/2026-02.js"></script><footer class="wrap"><a href="../">Introduction to Smart Logistics</a>
+<span>Fall 2026</span><a href="https://github.com/zoybug">Zoybug ↗</a></footer></div></body></html>
